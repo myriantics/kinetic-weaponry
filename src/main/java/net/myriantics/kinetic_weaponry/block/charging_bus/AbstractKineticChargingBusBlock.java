@@ -115,7 +115,7 @@ public abstract class AbstractKineticChargingBusBlock extends Block implements S
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (state.getValue(SHAPE).isDominant()) {
+        if (state.getValue(SHAPE).isDominant() && state.getValue(TRIGGERED)) {
             this.chargeDockedKineticBlocks(state, level, pos);
         }
     }
