@@ -19,6 +19,7 @@ import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer
 import net.minecraft.world.level.storage.loot.functions.*;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
+import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.myriantics.kinetic_weaponry.KWCommon;
 import net.myriantics.kinetic_weaponry.registry.item.KWItems;
@@ -88,6 +89,26 @@ public abstract class KWLootTables {
                 lootItem.functions.addAll(((LootItem) lootPoolEntryContainer).functions);
                 return lootItem.build();
             }));
+        }
+
+        // add trial twine to vault loot table
+        if (lootTableResourceKey.equals(BuiltInLootTables.TRIAL_CHAMBERS_REWARD_COMMON)) {
+            builder.modifyPools(poolBuilder -> {
+                poolBuilder.add(LootItem.lootTableItem(KWItems.TRIAL_TWINE.value())
+                        .setWeight(3)
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3)))
+                );
+            });
+        }
+
+        // add trial weave to ominous vault loot table
+        if (lootTableResourceKey.equals(BuiltInLootTables.TRIAL_CHAMBERS_REWARD_OMINOUS_COMMON)) {
+            builder.modifyPools(poolBuilder -> {
+                poolBuilder.add(LootItem.lootTableItem(KWItems.TRIAL_WEAVE.value())
+                        .setWeight(3)
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 2)))
+                );
+            });
         }
     }
 
