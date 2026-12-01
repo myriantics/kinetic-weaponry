@@ -11,11 +11,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.pattern.BlockInWorld;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.myriantics.kinetic_weaponry.KWUtil;
 import net.myriantics.kinetic_weaponry.mechanics.kinetic_charge.impact.KineticImpactListener;
 import net.myriantics.kinetic_weaponry.mechanics.kinetic_charge.storage.KineticChargeSidedTransferContext;
 import net.myriantics.kinetic_weaponry.mechanics.kinetic_charge.storage.KineticChargeStorage;
-import net.myriantics.kinetic_weaponry.mechanics.kinetic_charge.storage.SimpleKineticChargeStorage;
 import net.myriantics.kinetic_weaponry.registry.block.KWBlockStateProperties;
 import org.jetbrains.annotations.Nullable;
 
@@ -36,7 +37,8 @@ public class TrialWeaveBlock extends Block implements KineticImpactListener {
     protected void registerStorage() {
         KineticChargeStorage.SIDED.registerForBlocks(
                 (level, pos, state, blockEntity, context) -> context.getImpactedFace() == null ? null : new KineticChargeStorage() {
-                    private ConductionInstance conductionInstance = null;
+
+                    private ConductionRaycast[] conductionRaycasts = null;
                     private boolean initialized;
 
                     @Override
@@ -55,14 +57,14 @@ public class TrialWeaveBlock extends Block implements KineticImpactListener {
                             tx.addOuterCloseCallback(this::onFinalCommit);
                             this.initialized = true;
                         }
-                        this.conductionInstance = TrialWeaveBlock.this.gatherConductionData(level, pos, context.getImpactedFace(), context.getSource());
-                        TrialWeaveBlock.this.distributeChargeToConductedStorages(maxAmount, this.conductionInstance, tx);
-                        return maxAmount;
+                        this.conductionRaycasts = TrialWeaveBlock.this.gatherConductionRaycasts(level, pos, context.getImpactedFace(), context.getSource());
+                        final long inserted = TrialWeaveBlock.this.distributeChargeToConductedStorages(maxAmount, this.conductionRaycasts, tx);
+                        return maxAmount - inserted;
                     }
 
                     private void onFinalCommit(TransactionContext.Result result) {
-                        if (result.wasCommitted() && this.conductionInstance != null) {
-                            TrialWeaveBlock.this.triggerWeavesForConductionInstance(level, pos, state, context.getImpactedFace(), this.conductionInstance);
+                        if (result.wasCommitted() && this.conductionRaycasts != null) {
+                            TrialWeaveBlock.this.triggerWeavesForConductionInstance(level, pos, state, context.getImpactedFace(), this.conductionRaycasts);
                         }
                     }
                 },
@@ -87,21 +89,21 @@ public class TrialWeaveBlock extends Block implements KineticImpactListener {
     public void onKineticImpact(Level level, BlockPos pos, BlockState state, float impactDamage, KineticChargeSidedTransferContext context) {
         Direction impactedFace = context.getImpactedFace();
         if (!state.getValue(STATE).isActive() && impactedFace != null && impactDamage > 0) {
-            ConductionInstance instance = this.gatherConductionData(level, pos, context.getImpactedFace(), context.getSource());
-            this.triggerWeavesForConductionInstance(level, pos, state, context.getImpactedFace(), instance);
+            ConductionRaycast[] raycasts = this.gatherConductionRaycasts(level, pos, context.getImpactedFace(), context.getSource());
+            this.triggerWeavesForConductionInstance(level, pos, state, context.getImpactedFace(), raycasts);
             try (Transaction tx = Transaction.openOuter()) {
-                this.distributeChargeToConductedStorages((long) impactDamage, instance, tx);
+                this.distributeChargeToConductedStorages((long) impactDamage, raycasts, tx);
                 tx.commit();
             }
         }
     }
 
-    protected long distributeChargeToConductedStorages(long inboundCharge, ConductionInstance instance, TransactionContext tx) {
+    protected long distributeChargeToConductedStorages(long inboundCharge, ConductionRaycast[] raycasts, TransactionContext tx) {
         long totalInserted = 0;
-        for (@Nullable KineticChargeStorage storage : instance.storages()) {
-            if (storage != null) {
+        for (ConductionRaycast raycast : raycasts) {
+            if (raycast.endStorage != null) {
                 try (Transaction inner = Transaction.openNested(tx)) {
-                    totalInserted += storage.insert(inboundCharge - totalInserted, inner);
+                    totalInserted += raycast.endStorage.insert(inboundCharge - totalInserted, inner);
                     inner.commit();
                 }
             }
@@ -114,54 +116,65 @@ public class TrialWeaveBlock extends Block implements KineticImpactListener {
         return totalInserted;
     }
 
-    protected void triggerWeavesForConductionInstance(Level level, BlockPos pos, BlockState state, Direction impactedFace, ConductionInstance instance) {
+    protected void triggerWeavesForConductionInstance(Level level, BlockPos pos, BlockState state, Direction impactedFace, ConductionRaycast[] raycasts) {
         level.setBlockAndUpdate(pos, state.setValue(STATE, TrialWeaveState.getEmitting(impactedFace)));
         this.scheduleCooldownFinishTick(level, pos, this);
 
-        for (int i = 0; i < 5; i++) {
-            Direction selectedConductionDirection = Direction.from3DDataValue(impactedFace.get3DDataValue() + 1 + i);
-            BlockState[] weaveStates = instance.weavesToTrigger[i];
-
-            for (int j = 0; j < weaveStates.length; j++) {
-                BlockState weaveState = weaveStates[j];
-                if (weaveState == null) {
+        for (ConductionRaycast raycast : raycasts) {
+            for (@Nullable BlockInWorld block : raycast.weaves) {
+                if (block == null) {
                     break;
                 }
 
-                BlockPos weavePos = pos.relative(selectedConductionDirection, j + 1);
-                level.setBlockAndUpdate(weavePos, weaveState.setValue(STATE, TrialWeaveState.getConducting(selectedConductionDirection)));
-                this.scheduleCooldownFinishTick(level, weavePos, weaveState.getBlock());
+                level.setBlockAndUpdate(block.getPos(), block.getState().setValue(STATE, TrialWeaveState.getConducting(raycast.direction)));
+                this.scheduleCooldownFinishTick(level, block.getPos(), block.getState().getBlock());
             }
         }
     }
 
-    protected ConductionInstance gatherConductionData(Level level, BlockPos originPos, Direction impactedFace, Entity source) {
-        BlockState[][] affectedWeaves = new BlockState[5][this.getTransmissionRange()];
-        KineticChargeStorage[] storages = new KineticChargeStorage[5];
+    protected ConductionRaycast[] gatherConductionRaycasts(Level level, BlockPos originPos, Direction impactedFace, Entity source) {
+        ConductionRaycast[] raycasts = new ConductionRaycast[5];
+        Direction[] conductionOrderingArray = this.createConductionOrderingArray(impactedFace, level.getRandom());
 
-        for (int i = 0; i < 5; i++) {
-            Direction selectedConductionDirection = Direction.from3DDataValue(impactedFace.get3DDataValue() + 1 + i);
+        for (int i = 0; i < conductionOrderingArray.length; i++) {
+            Direction selectedConductionDirection = conductionOrderingArray[i];
 
-            for (int j = 1; j <= this.getTransmissionRange(); j++) {
-                BlockPos targetPos = originPos.relative(selectedConductionDirection, j);
-                BlockState targetState = level.getBlockState(targetPos);
+            BlockInWorld[] rayAffectedWeaves = new BlockInWorld[this.getTransmissionRange()];
+            KineticChargeStorage targetStorage = null;
+
+            for (int j = 1; j <= rayAffectedWeaves.length; j++) {
+                BlockInWorld targetBlock = new BlockInWorld(level, originPos.relative(selectedConductionDirection, j), false);
+                BlockState targetState = targetBlock.getState();
 
                 // don't cascade kinetic charge transfers to other trial weave blocks because that causes recursive fuckery
                 if (targetState.getBlock() instanceof TrialWeaveBlock trialWeaveBlock) {
                     if (trialWeaveBlock.canConductKineticCharge(targetState)) {
-                        affectedWeaves[i][j - 1] = targetState;
+                        rayAffectedWeaves[j - 1] = targetBlock;
                         continue;
                     } else {
                         break;
                     }
                 }
 
-                storages[i] = KineticChargeStorage.SIDED.find(level, targetPos, targetState, null, KineticChargeSidedTransferContext.of(selectedConductionDirection.getOpposite(), source));
+                targetStorage = KineticChargeStorage.SIDED.find(level, targetBlock.getPos(), targetState, targetBlock.getEntity(), KineticChargeSidedTransferContext.of(selectedConductionDirection.getOpposite(), source));
                 break;
             }
+
+            raycasts[i] = new ConductionRaycast(selectedConductionDirection, targetStorage, rayAffectedWeaves);
         }
 
-        return new ConductionInstance(storages, affectedWeaves);
+        return raycasts;
+    }
+
+    // Prioritize opposite of origin direction, then iterate randomly through other directions
+    protected Direction[] createConductionOrderingArray(Direction originDir, RandomSource random) {
+        Direction[] directions = new Direction[5];
+        directions[0] = originDir.getOpposite();
+        int beginIndex = originDir.get3DDataValue() + (2 - originDir.get3DDataValue() % 2);
+        for (int i = 0; i < 4; i++) {
+            directions[i + 1] = Direction.from3DDataValue(beginIndex + i);
+        }
+        return KWUtil.shuffleArray(directions, random, 1, directions.length);
     }
 
     @Override
@@ -190,5 +203,8 @@ public class TrialWeaveBlock extends Block implements KineticImpactListener {
     }
 
     protected record ConductionInstance(KineticChargeStorage[] storages, BlockState[][] weavesToTrigger) {
+    }
+
+    protected record ConductionRaycast(Direction direction, @Nullable KineticChargeStorage endStorage, BlockInWorld[] weaves) {
     }
 }

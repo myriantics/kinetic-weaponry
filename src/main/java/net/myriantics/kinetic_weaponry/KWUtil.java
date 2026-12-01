@@ -12,6 +12,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -24,6 +25,8 @@ import net.myriantics.kinetic_weaponry.mechanics.kinetic_charge.storage.KineticC
 import net.myriantics.kinetic_weaponry.networking.clientbound.AttackStrengthTickerResetPacket;
 import net.myriantics.kinetic_weaponry.registry.entity.KWEntityTypes;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.Arrays;
 
 public abstract class KWUtil {
 
@@ -120,4 +123,20 @@ public abstract class KWUtil {
         }
         return Math.min(Mth.floor(trimmedFallDistance * fallDamagePerDistance), maxFallDamage);
     }
+
+
+    public static <T> T[] shuffleArray(T[] array, RandomSource random) {
+        return shuffleArray(array, random, 0, array.length);
+    }
+
+    public static <T> T[] shuffleArray(T[] array, RandomSource random, int minIndex, int maxIndex) {
+        for (int i = maxIndex; i > minIndex + 1; i--) {
+            int swappedHigh = random.nextInt(array.length);
+            T swapStorage = array[i - 1];
+            array[i - 1] = array[swappedHigh];
+            array[swappedHigh] = swapStorage;
+        }
+        return array;
+    }
+
 }
