@@ -100,6 +100,14 @@ public abstract class AbstractKineticChargingBusBlock extends Block implements S
     }
 
     @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+        if (!level.isClientSide() && movedByPiston && !oldState.is(this) && state.getValue(TRIGGERED)) {
+            level.setBlockAndUpdate(pos, state.setValue(TRIGGERED, false));
+        }
+    }
+
+    @Override
     public MeleeKineticImpactResult onMeleeKineticImpact(Level level, BlockPos pos, BlockState state, Player player, ItemStack weaponStack, Direction impactedFace, DamageSource damageSource, float impactDamage) {
         final long originalCharge = this.getCharge(level, pos, state);
         KineticImpactListener.super.onMeleeKineticImpact(level, pos, state, player, weaponStack, state.getValue(FACING), damageSource, impactDamage);
