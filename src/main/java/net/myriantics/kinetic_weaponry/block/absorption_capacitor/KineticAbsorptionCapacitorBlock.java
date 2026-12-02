@@ -1,6 +1,7 @@
 package net.myriantics.kinetic_weaponry.block.absorption_capacitor;
 
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
+import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -24,11 +25,12 @@ import net.myriantics.kinetic_weaponry.mechanics.kinetic_charge.impact.KineticIm
 import net.myriantics.kinetic_weaponry.mechanics.kinetic_charge.impact.MeleeKineticImpactResult;
 import net.myriantics.kinetic_weaponry.mechanics.kinetic_charge.storage.KineticChargeSidedTransferContext;
 import net.myriantics.kinetic_weaponry.mechanics.kinetic_charge.storage.KineticChargeStorage;
+import net.myriantics.kinetic_weaponry.mechanics.kinetic_charge.storage.SimpleKineticChargeStorage;
 import net.myriantics.kinetic_weaponry.registry.block.KWBlockStateProperties;
 import net.myriantics.kinetic_weaponry.tag.KWEntityTypeTags;
 import org.jetbrains.annotations.Nullable;
 
-public class KineticAbsorptionCapacitorBlock extends Block implements SimpleKineticBlock, KineticImpactListener {
+public class KineticAbsorptionCapacitorBlock extends Block implements KineticImpactListener {
 
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
     public static final BooleanProperty CHARGED = KWBlockStateProperties.CHARGED;
@@ -50,31 +52,8 @@ public class KineticAbsorptionCapacitorBlock extends Block implements SimpleKine
         builder.add(FACING, CHARGED, POWERED);
     }
 
-    @Override
-    public void setCharge(Level level, BlockPos pos, BlockState state, long amount) {
-        if (amount > 0 && !this.isCharged(state) && level instanceof ServerLevel serverLevel) {
-            this.transferOrStoreCharge(serverLevel, pos, state, null);
-        }
-    }
-
-    @Override
-    public long getCharge(Level level, BlockPos pos, BlockState state) {
-        return state.getValue(CHARGED) ? 1 : 0;
-    }
-
-    @Override
-    public long getMaxCharge(Level level, BlockPos pos, BlockState state) {
-        return MAX_CHARGES;
-    }
-
-    @Override
-    public boolean allowsInsertion(Level level, BlockPos pos, BlockState state, KineticChargeSidedTransferContext context) {
-        return context.getImpactedFace() == state.getValue(FACING);
-    }
-
-    @Override
-    public boolean allowsExtraction(Level level, BlockPos pos, BlockState state, KineticChargeSidedTransferContext context) {
-        return context.getImpactedFace() == state.getValue(FACING).getOpposite();
+    protected boolean mayInputFromSide(BlockState state, Direction side) {
+        return side == state.getValue(FACING);
     }
 
     @Override
@@ -88,7 +67,7 @@ public class KineticAbsorptionCapacitorBlock extends Block implements SimpleKine
 
     @Override
     protected void onProjectileHit(Level level, BlockState state, BlockHitResult hit, Projectile projectile) {
-        if (level instanceof ServerLevel serverLevel && hit.getDirection() == state.getValue(FACING) && projectile.getType().is(KWEntityTypeTags.KINETIC_ABSORPTION_CAPACITOR_CHARGING_PROJECTILES)) {
+        if (level instanceof ServerLevel serverLevel && this.mayInputFromSide(state, hit.getDirection()) && projectile.getType().is(KWEntityTypeTags.KINETIC_ABSORPTION_CAPACITOR_CHARGING_PROJECTILES)) {
             this.transferOrStoreCharge(serverLevel, hit.getBlockPos(), state, projectile.getOwner());
         }
     }
@@ -142,6 +121,9 @@ public class KineticAbsorptionCapacitorBlock extends Block implements SimpleKine
                     case 2 -> {
                         this.setCharged(level, pos, state, false);
                         return true;
+                    }
+                    default -> {
+                        return false;
                     }
                 }
             } else if (this.transferCharge(level, pos, state, source, 1) == 1) {

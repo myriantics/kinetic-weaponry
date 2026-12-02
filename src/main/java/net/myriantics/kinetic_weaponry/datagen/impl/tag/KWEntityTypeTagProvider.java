@@ -28,6 +28,7 @@ public class KWEntityTypeTagProvider extends FabricTagProvider<EntityType<?>> {
                 .add(KWEntityTypes.KINETIC_CHARGING_BUS_MINECART.value());
         getOrCreateTagBuilder(KWEntityTypeTags.KINETIC_ABSORPTION_CAPACITOR_CHARGING_PROJECTILES)
                 .add(EntityType.WIND_CHARGE)
-                .add(EntityType.BREEZE_WIND_CHARGE);
+                .add(EntityType.BREEZE_WIND_CHARGE)
+                .add(KWEntityTypes.BREEZY_BOLT.value());
     }
 }
