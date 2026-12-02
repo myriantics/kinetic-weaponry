@@ -58,12 +58,11 @@ public class TrialWeaveBlock extends Block implements KineticImpactListener {
                             this.initialized = true;
                         }
                         this.conductionRaycasts = TrialWeaveBlock.this.gatherConductionRaycasts(level, pos, context.getImpactedFace(), context.getSource());
-                        final long inserted = TrialWeaveBlock.this.distributeChargeToConductedStorages(maxAmount, this.conductionRaycasts, tx);
-                        return maxAmount - inserted;
+                        return TrialWeaveBlock.this.distributeChargeToConductedStorages(maxAmount, this.conductionRaycasts, tx);
                     }
 
                     private void onFinalCommit(TransactionContext.Result result) {
-                        if (result.wasCommitted() && this.conductionRaycasts != null) {
+                        if (this.conductionRaycasts != null) {
                             TrialWeaveBlock.this.triggerWeavesForConductionInstance(level, pos, state, context.getImpactedFace(), this.conductionRaycasts);
                         }
                     }
