@@ -1,11 +1,13 @@
 package net.myriantics.kinetic_weaponry.block.absorption_capacitor;
 
+import com.mojang.serialization.Codec;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
-import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -20,12 +22,11 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.myriantics.kinetic_weaponry.mechanics.kinetic_charge.block.SimpleKineticBlock;
 import net.myriantics.kinetic_weaponry.mechanics.kinetic_charge.impact.KineticImpactListener;
 import net.myriantics.kinetic_weaponry.mechanics.kinetic_charge.impact.MeleeKineticImpactResult;
 import net.myriantics.kinetic_weaponry.mechanics.kinetic_charge.storage.KineticChargeSidedTransferContext;
 import net.myriantics.kinetic_weaponry.mechanics.kinetic_charge.storage.KineticChargeStorage;
-import net.myriantics.kinetic_weaponry.mechanics.kinetic_charge.storage.SimpleKineticChargeStorage;
+import net.myriantics.kinetic_weaponry.registry.advancement.KWAdvancementTriggers;
 import net.myriantics.kinetic_weaponry.registry.block.KWBlockStateProperties;
 import net.myriantics.kinetic_weaponry.tag.KWEntityTypeTags;
 import org.jetbrains.annotations.Nullable;
@@ -59,7 +60,7 @@ public class KineticAbsorptionCapacitorBlock extends Block implements KineticImp
     @Override
     public MeleeKineticImpactResult onMeleeKineticImpact(Level level, BlockPos pos, BlockState state, Player player, ItemStack weaponStack, Direction impactedFace, DamageSource damageSource, float impactDamage) {
         if (impactDamage > 0 && level instanceof ServerLevel serverLevel) {
-           return MeleeKineticImpactResult.of(this.transferOrStoreCharge(serverLevel, pos, state, player));
+           return MeleeKineticImpactResult.of(this.transferOrStoreCharge(serverLevel, pos, state, player).isSuccess());
         }
 
         return MeleeKineticImpactResult.of(!this.isCharged(state));
@@ -67,8 +68,18 @@ public class KineticAbsorptionCapacitorBlock extends Block implements KineticImp
 
     @Override
     protected void onProjectileHit(Level level, BlockState state, BlockHitResult hit, Projectile projectile) {
+        BlockPos targetPos = hit.getBlockPos();
         if (level instanceof ServerLevel serverLevel && this.mayInputFromSide(state, hit.getDirection()) && projectile.getType().is(KWEntityTypeTags.KINETIC_ABSORPTION_CAPACITOR_CHARGING_PROJECTILES)) {
-            this.transferOrStoreCharge(serverLevel, hit.getBlockPos(), state, projectile.getOwner());
+            TransferOrChargeResult result = this.transferOrStoreCharge(serverLevel, targetPos, state, projectile.getOwner());
+            if (projectile.getOwner() instanceof ServerPlayer player) {
+                KWAdvancementTriggers.triggerKineticAbsorptionCapacitorProjectileHit(
+                        serverLevel,
+                        player,
+                        projectile,
+                        targetPos,
+                        result
+                );
+            }
         }
     }
 
@@ -109,34 +120,35 @@ public class KineticAbsorptionCapacitorBlock extends Block implements KineticImp
         return state.getValue(CHARGED);
     }
 
-    protected boolean transferOrStoreCharge(ServerLevel level, BlockPos pos, BlockState state, @Nullable Entity source) {
+    protected TransferOrChargeResult transferOrStoreCharge(ServerLevel level, BlockPos pos, BlockState state, @Nullable Entity source) {
         // if we're powered, transfer charge immediately. otherwise save it for later.
         if (state.getValue(POWERED)) {
             if (state.getValue(CHARGED)) {
                 switch ((int) this.transferCharge(level, pos, state, source, 2)) {
                     case 1 -> {
                         level.updateNeighbourForOutputSignal(pos, this);
-                        return true;
+                        return TransferOrChargeResult.TRANSFER; // we only transferred 1 - transferred over stored charge
                     }
                     case 2 -> {
                         this.setCharged(level, pos, state, false);
-                        return true;
+                        return TransferOrChargeResult.STACK_TRANSFER; // transferred both in a stack transfer
                     }
                     default -> {
-                        return false;
+                        level.updateNeighbourForOutputSignal(pos, this);
+                        return TransferOrChargeResult.FAIL; // failed to transfer over stored charge - no change, fail
                     }
                 }
             } else if (this.transferCharge(level, pos, state, source, 1) == 1) {
-                this.setCharged(level, pos, state, false);
-                return true;
+                level.updateNeighbourForOutputSignal(pos, this);
+                return TransferOrChargeResult.TRANSFER; // transferred 1 through self - transfer
             }
         } else if (this.isCharged(state)) {
             // if capacitor isn't powered, it being charged blocks further actions
-            return false;
+            return TransferOrChargeResult.FAIL;
         }
 
         this.setCharged(level, pos, state, true);
-        return true;
+        return TransferOrChargeResult.CHARGE; // as a fallback, save charge for later
     }
 
     protected void setCharged(Level level, BlockPos pos, BlockState state, boolean charged) {
@@ -171,5 +183,37 @@ public class KineticAbsorptionCapacitorBlock extends Block implements KineticImp
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         return this.defaultBlockState().setValue(FACING, context.getNearestLookingDirection().getOpposite());
+    }
+
+    public enum TransferOrChargeResult implements StringRepresentable {
+        FAIL("fail"),
+        CHARGE("charge"),
+        TRANSFER("transfer"),
+        STACK_TRANSFER("stack_transfer");
+
+        public boolean isSuccess() {
+            return this != FAIL;
+        }
+
+        public boolean isTransfer() {
+            return this == TRANSFER || this == STACK_TRANSFER;
+        }
+
+        public boolean isCharge() {
+            return this == CHARGE;
+        }
+
+        public static final Codec<TransferOrChargeResult> CODEC = StringRepresentable.fromEnum(TransferOrChargeResult::values);
+
+        private final String serializedName;
+
+        TransferOrChargeResult(String serializedName) {
+            this.serializedName = serializedName;
+        }
+
+        @Override
+        public String getSerializedName() {
+            return this.serializedName;
+        }
     }
 }

@@ -32,12 +32,17 @@
   "subtitles.block.kinetic_charging_bus.discharge": "Kinetic Charging Bus Discharges",
   "subtitles.item.kinetic_shortbow.overheat": "Kinetic Shortbow overheats",
   "subtitles.item.kinetic_shortbow.cool_down": "Kinetic Shortbow cools down",
-  "advancements.kinetic_weaponry.adventure.wear_kinetic_retention_module.title": "Clarkin' It",
+  "advancements.kinetic_weaponry.adventure.wear_kinetic_retention_module.title": "Diegetic Gauge",
   "advancements.kinetic_weaponry.adventure.wear_kinetic_retention_module.description": "Equip a Kinetic Retention Module",
-  "advancements.kinetic_weaponry.adventure.charge_kinetic_shortbow.title": "I Have Updated My Audio Equipment",
-  "advancements.kinetic_weaponry.adventure.charge_kinetic_shortbow.description": "Charge up a Kinetic Shortbow",
-  "advancements.kinetic_weaponry.adventure.manual_kinetic_impact_on_kinetic_detonator.title": "One Blessed Bomb In Megaton",
+  "advancements.kinetic_weaponry.adventure.charge_kinetic_shortbow.title": "Audio Equipment: Updated",
+  "advancements.kinetic_weaponry.adventure.charge_kinetic_shortbow.description": "Charge any Kinetic Weapon",
+  "advancements.kinetic_weaponry.adventure.manual_kinetic_impact_on_kinetic_detonator.title": "A BIGGER BOOM",
   "advancements.kinetic_weaponry.adventure.manual_kinetic_impact_on_kinetic_detonator.description": "Smash a Kinetic Detonator with a Mace",
-  "advancements.kinetic_weaponry.adventure.manual_kinetic_impact_on_kinetic_charging_bus.title": "Bussin'",
-  "advancements.kinetic_weaponry.adventure.manual_kinetic_impact_on_kinetic_charging_bus.description": "Obtain a Kinetic Charging Bus"
+  "advancements.kinetic_weaponry.adventure.manual_kinetic_impact_on_kinetic_charging_bus.title": "Logistician",
+  "advancements.kinetic_weaponry.adventure.manual_kinetic_impact_on_kinetic_charging_bus.description": "Obtain a Kinetic Charging Bus",
+  "advancements.kinetic_weaponry.adventure.absorb_projectile_with_kinetic_absorption_capacitor.title": "Om Nom Nom",
+  "advancements.kinetic_weaponry.adventure.absorb_projectile_with_kinetic_absorption_capacitor.description": "Generate Kinetic Charge with a Kinetic Absorption Capacitor",
+  "advancements.kinetic_weaponry.adventure.perform_manual_kinetic_absorption_capacitor_stacked_transfer.title": "Overclocked",
+  "advancements.kinetic_weaponry.adventure.perform_manual_kinetic_absorption_capacitor_stacked_transfer.description": "Find a way to double the output strength of the Kinetic Absorption Capacitor"
+
 }

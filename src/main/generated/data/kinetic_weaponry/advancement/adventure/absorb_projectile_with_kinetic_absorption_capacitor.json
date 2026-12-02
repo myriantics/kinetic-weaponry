@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:adventure/revaulting",
+  "criteria": {
+    "absorb_projectile_with_kinetic_absorption_capacitor": {
+      "conditions": {
+        "impact_result": [
+          "charge",
+          "transfer",
+          "stack_transfer"
+        ]
+      },
+      "trigger": "kinetic_weaponry:kinetic_absorption_capacitor_projectile_hit"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.kinetic_weaponry.adventure.absorb_projectile_with_kinetic_absorption_capacitor.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "kinetic_weaponry:kinetic_absorption_capacitor"
+    },
+    "title": {
+      "translate": "advancements.kinetic_weaponry.adventure.absorb_projectile_with_kinetic_absorption_capacitor.title"
+    }
+  },
+  "requirements": [
+    [
+      "absorb_projectile_with_kinetic_absorption_capacitor"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

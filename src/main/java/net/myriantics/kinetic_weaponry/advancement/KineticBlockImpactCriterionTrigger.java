@@ -8,6 +8,7 @@ import net.minecraft.advancements.critereon.SimpleCriterionTrigger;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.block.state.pattern.BlockInWorld;
 
 import java.util.Optional;
 
@@ -18,8 +19,8 @@ public class KineticBlockImpactCriterionTrigger extends SimpleCriterionTrigger<K
         return Conditions.CODEC;
     }
 
-    public void trigger(ServerPlayer serverPlayer, ServerLevel serverLevel, BlockPos pos) {
-        this.trigger(serverPlayer, conditions -> conditions.matches(serverLevel, pos));
+    public void trigger(ServerPlayer serverPlayer, BlockInWorld blockInWorld) {
+        this.trigger(serverPlayer, conditions -> conditions.matches(blockInWorld));
     }
 
     public record Conditions(Optional<ContextAwarePredicate> player, Optional<BlockPredicate> predicate) implements SimpleCriterionTrigger.SimpleInstance {
@@ -32,8 +33,8 @@ public class KineticBlockImpactCriterionTrigger extends SimpleCriterionTrigger<K
             return new Conditions(Optional.empty(), Optional.of(predicate));
         }
 
-        boolean matches(ServerLevel serverLevel, BlockPos blockPos) {
-            return predicate.isEmpty() || predicate.get().matches(serverLevel, blockPos);
+        boolean matches(BlockInWorld blockInWorld) {
+            return predicate.isEmpty() || predicate.get().matches(blockInWorld);
         }
     }
 }

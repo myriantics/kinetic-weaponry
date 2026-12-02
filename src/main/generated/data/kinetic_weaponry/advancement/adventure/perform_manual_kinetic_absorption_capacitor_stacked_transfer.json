@@ -1,0 +1,35 @@
+{
+  "parent": "kinetic_weaponry:adventure/absorb_projectile_with_kinetic_absorption_capacitor",
+  "criteria": {
+    "perform_manual_kinetic_absorption_capacitor_stacked_transfer": {
+      "conditions": {
+        "impact_result": [
+          "stack_transfer"
+        ]
+      },
+      "trigger": "kinetic_weaponry:kinetic_absorption_capacitor_projectile_hit"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.kinetic_weaponry.adventure.perform_manual_kinetic_absorption_capacitor_stacked_transfer.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "components": {
+        "minecraft:enchantment_glint_override": true
+      },
+      "count": 1,
+      "id": "kinetic_weaponry:kinetic_absorption_capacitor"
+    },
+    "title": {
+      "translate": "advancements.kinetic_weaponry.adventure.perform_manual_kinetic_absorption_capacitor_stacked_transfer.title"
+    }
+  },
+  "requirements": [
+    [
+      "perform_manual_kinetic_absorption_capacitor_stacked_transfer"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
