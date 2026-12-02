@@ -4,6 +4,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.RailShape;
+import net.myriantics.kinetic_weaponry.block.absorption_capacitor.KineticAbsorptionCapacitorBlock;
 import net.myriantics.kinetic_weaponry.block.charging_bus.KineticChargingBusBlock;
 import net.myriantics.kinetic_weaponry.block.charging_bus.KineticChargingBusShape;
 import net.myriantics.kinetic_weaponry.block.connecting_bar.ConnectingBarOrientation;
@@ -24,6 +25,7 @@ public abstract class KWBlockStateProperties {
             0,
             KineticChargingBusBlock.MAX_CHARGES
     );
+    public static final BooleanProperty CHARGED = BooleanProperty.create("charged");
     public static final EnumProperty<KineticChargingBusShape> KINETIC_CHARGING_BUS_SHAPE = EnumProperty.create("shape", KineticChargingBusShape.class);
     public static final EnumProperty<TrialWeaveState> TRIAL_WEAVE_STATE = EnumProperty.create(
             "state",

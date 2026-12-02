@@ -31,6 +31,7 @@ public abstract class KWItemGroups {
                     output.accept(KWItems.KINETIC_DETONATOR.value());
                     output.accept(KWItems.KINETIC_PULVERIZER.value());
                     output.accept(KWItems.KINETIC_REPULSOR.value());
+                    output.accept(KWItems.KINETIC_ABSORPTION_CAPACITOR.value());
                     output.accept(KWItems.OMINOUS_ANVIL.value());
                     output.accept(KWItems.GUIDEBOOK.value());
                     parameters.holders().lookup(Registries.ENCHANTMENT).flatMap(lookup -> lookup.get(Enchantments.WIND_BURST)).ifPresent(holder -> {

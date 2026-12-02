@@ -8,6 +8,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.myriantics.kinetic_weaponry.registry.entity.KWEntityTypes;
 import net.myriantics.kinetic_weaponry.tag.KWEntityTypeTags;
@@ -25,5 +26,8 @@ public class KWEntityTypeTagProvider extends FabricTagProvider<EntityType<?>> {
                 .add(EntityType.BREEZE);
         getOrCreateTagBuilder(ConventionalEntityTypeTags.MINECARTS)
                 .add(KWEntityTypes.KINETIC_CHARGING_BUS_MINECART.value());
+        getOrCreateTagBuilder(KWEntityTypeTags.KINETIC_ABSORPTION_CAPACITOR_CHARGING_PROJECTILES)
+                .add(EntityType.WIND_CHARGE)
+                .add(EntityType.BREEZE_WIND_CHARGE);
     }
 }

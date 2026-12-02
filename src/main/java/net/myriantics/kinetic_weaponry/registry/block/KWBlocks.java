@@ -8,6 +8,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.myriantics.kinetic_weaponry.KWCommon;
+import net.myriantics.kinetic_weaponry.block.absorption_capacitor.KineticAbsorptionCapacitorBlock;
 import net.myriantics.kinetic_weaponry.block.charging_bus.CreativeKineticChargingBusBlock;
 import net.myriantics.kinetic_weaponry.block.charging_bus.KineticChargingBusBlock;
 import net.myriantics.kinetic_weaponry.block.detonator.KineticDetonatorBlock;
@@ -81,6 +82,12 @@ public abstract class KWBlocks {
     public static final Holder<Block> KINETIC_REPULSOR = register(
             "kinetic_repulsor",
             KineticRepulsorBlock::new,
+            copyProperties(Blocks.COPPER_BLOCK)
+    );
+
+    public static final Holder<Block> KINETIC_ABSORPTION_CAPACITOR = register(
+            "kinetic_absorption_capacitor",
+            KineticAbsorptionCapacitorBlock::new,
             copyProperties(Blocks.COPPER_BLOCK)
     );
 

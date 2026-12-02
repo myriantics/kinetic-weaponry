@@ -90,6 +90,14 @@ public abstract class KWItems {
                     .rarity(Rarity.EPIC)
     );
 
+    public static final Holder<Item> KINETIC_ABSORPTION_CAPACITOR = register(
+            "kinetic_absorption_capacitor",
+            BlockItem::new,
+            KWBlocks.KINETIC_ABSORPTION_CAPACITOR.value(),
+            new Item.Properties()
+                    .rarity(Rarity.EPIC)
+    );
+
     public static final Holder<Item> KINETIC_INTERFACE_RAIL = register(
             "kinetic_interface_rail",
             BlockItem::new,
