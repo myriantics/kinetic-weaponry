@@ -11,6 +11,7 @@
     "minecraft.enchanting.GrindstoneMenuResultSlotMixin",
     "minecraft.enchantment_carrier.EnchantmentHelperMixin",
     "minecraft.enchantment_carrier.SetEnchantmentsFunctionMixin",
+    "minecraft.projectile_absorber.ProjectileMixin",
     "minecraft.kinetic_block.FallingBlockEntityMixin",
     "minecraft.kinetic_crossbow.CrossbowItemMixin",
     "minecraft.kinetic_interface_rail.DetectorRailBlockMixin",

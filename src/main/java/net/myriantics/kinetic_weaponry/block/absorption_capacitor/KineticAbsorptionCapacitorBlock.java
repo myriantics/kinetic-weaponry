@@ -26,12 +26,13 @@ import net.myriantics.kinetic_weaponry.mechanics.kinetic_charge.impact.KineticIm
 import net.myriantics.kinetic_weaponry.mechanics.kinetic_charge.impact.MeleeKineticImpactResult;
 import net.myriantics.kinetic_weaponry.mechanics.kinetic_charge.storage.KineticChargeSidedTransferContext;
 import net.myriantics.kinetic_weaponry.mechanics.kinetic_charge.storage.KineticChargeStorage;
+import net.myriantics.kinetic_weaponry.mechanics.projectile_absorption.ProjectileAbsorber;
 import net.myriantics.kinetic_weaponry.registry.advancement.KWAdvancementTriggers;
 import net.myriantics.kinetic_weaponry.registry.block.KWBlockStateProperties;
 import net.myriantics.kinetic_weaponry.tag.KWEntityTypeTags;
 import org.jetbrains.annotations.Nullable;
 
-public class KineticAbsorptionCapacitorBlock extends Block {
+public class KineticAbsorptionCapacitorBlock extends Block implements ProjectileAbsorber {
 
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
     public static final BooleanProperty CHARGED = KWBlockStateProperties.CHARGED;
@@ -57,21 +58,45 @@ public class KineticAbsorptionCapacitorBlock extends Block {
         return side == state.getValue(FACING);
     }
 
+    // Fallback logic for projectiles that implement different logic to what we injected into
     @Override
     protected void onProjectileHit(Level level, BlockState state, BlockHitResult hit, Projectile projectile) {
-        BlockPos targetPos = hit.getBlockPos();
-        if (level instanceof ServerLevel serverLevel && this.mayInputFromSide(state, hit.getDirection()) && projectile.getType().is(KWEntityTypeTags.KINETIC_ABSORPTION_CAPACITOR_CHARGING_PROJECTILES)) {
-            TransferOrChargeResult result = this.transferOrStoreCharge(serverLevel, targetPos, state, projectile.getOwner());
-            if (projectile.getOwner() instanceof ServerPlayer player) {
-                KWAdvancementTriggers.triggerKineticAbsorptionCapacitorProjectileHit(
-                        serverLevel,
-                        player,
-                        projectile,
-                        targetPos,
-                        result
-                );
-            }
+        BlockPos pos = hit.getBlockPos();
+        if (level instanceof ServerLevel serverLevel && this.mayInputFromSide(state, hit.getDirection())) {
+            this.absorbProjectile(serverLevel, state, pos, projectile);
         }
+    }
+
+    @Override
+    public boolean tryAbsorbProjectile(ServerLevel level, BlockState state, BlockPos pos, Projectile projectile, BlockHitResult hitResult) {
+        if (!this.mayInputFromSide(state, hitResult.getDirection())) {
+            return false;
+        }
+
+        return this.absorbProjectile(level, state, pos, projectile);
+    }
+
+    public boolean absorbProjectile(ServerLevel level, BlockState state, BlockPos pos, Projectile projectile) {
+        if (!projectile.getType().is(KWEntityTypeTags.KINETIC_ABSORPTION_CAPACITOR_CHARGING_PROJECTILES)) {
+            return false;
+        }
+
+        TransferOrChargeResult result = this.transferOrStoreCharge(level, pos, state, projectile.getOwner());
+
+        if (projectile.getOwner() instanceof ServerPlayer player) {
+            KWAdvancementTriggers.triggerKineticAbsorptionCapacitorProjectileHit(
+                    level,
+                    player,
+                    projectile,
+                    pos,
+                    result
+            );
+        }
+        if (result.isSuccess()) {
+            projectile.discard();
+        }
+
+        return result.isSuccess();
     }
 
     @Override
