@@ -14,8 +14,8 @@ public abstract class KWAdvancementTriggers {
     public static void triggerKineticItemCharge(ServerPlayer serverPlayer, ItemStack chargedStack) {
         KWCriteriaTriggers.KINETIC_ITEM_CHARGE.value().trigger(serverPlayer, chargedStack);
     }
-    public static void triggerKineticBlockImpact(ServerPlayer serverPlayer, BlockInWorld blockInWorld) {
-        KWCriteriaTriggers.KINETIC_BLOCK_IMPACT.value().trigger(serverPlayer, blockInWorld);
+    public static void triggerKineticBlockImpact(ServerPlayer serverPlayer, BlockInWorld blockInWorld, @Nullable Entity resultEntity) {
+        KWCriteriaTriggers.KINETIC_BLOCK_IMPACT.value().trigger(serverPlayer, blockInWorld, resultEntity);
     }
     public static void triggerKineticEntityImpact(ServerPlayer serverPlayer, ServerLevel serverLevel, Entity target) {
         KWCriteriaTriggers.KINETIC_ENTITY_IMPACT.value().trigger(serverPlayer, serverLevel, target);

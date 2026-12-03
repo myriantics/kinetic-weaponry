@@ -38,7 +38,7 @@ public class KWEventHandlers {
                 MeleeKineticImpactResult result = listener.onMeleeKineticImpact(level, blockPos, targetState, player, maceStack, direction, source, attackDamage * KWUtil.MELEE_KINETIC_IMPACT_FORCE_MULTIPLIER);
                 if (result.isSuccess()) {
                     if (player instanceof ServerPlayer serverPlayer) {
-                        KWAdvancementTriggers.triggerKineticBlockImpact(serverPlayer, blockInWorld);
+                        KWAdvancementTriggers.triggerKineticBlockImpact(serverPlayer, blockInWorld, result.getImpactedEntity());
                         KWUtil.runSmashAttackSFX(serverPlayer, level, blockPos, attackDamage);
                         KWUtil.runSmashAttackSideEffects(serverPlayer, result.getImpactedEntity(), source, maceStack);
                     }

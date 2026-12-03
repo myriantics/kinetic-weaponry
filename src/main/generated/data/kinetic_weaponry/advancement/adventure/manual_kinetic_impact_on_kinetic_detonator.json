@@ -3,7 +3,7 @@
   "criteria": {
     "manual_kinetic_impact_on_kinetic_detonator": {
       "conditions": {
-        "predicate": {
+        "block_predicate": {
           "blocks": "kinetic_weaponry:kinetic_detonator"
         }
       },
