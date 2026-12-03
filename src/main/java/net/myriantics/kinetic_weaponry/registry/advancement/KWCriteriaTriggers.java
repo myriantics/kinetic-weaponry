@@ -13,6 +13,7 @@ public abstract class KWCriteriaTriggers {
     public static final Holder<KineticEntityImpactCriterionTrigger> KINETIC_ENTITY_IMPACT = register("kinetic_entity_impact", new KineticEntityImpactCriterionTrigger());
     public static final Holder<KineticImpactAbsorptionCriterionTrigger> KINETIC_IMPACT_ABSORPTION = register("kinetic_impact_absorption", new KineticImpactAbsorptionCriterionTrigger());
     public static final Holder<KineticAbsorptionCapacitorProjectileHitTrigger> KINETIC_ABSORPTION_CAPACITOR_PROJECTILE_HIT = register("kinetic_absorption_capacitor_projectile_hit", new KineticAbsorptionCapacitorProjectileHitTrigger());
+    public static final Holder<KineticDetonatorExplodeCriterionTrigger> KINETIC_DETONATOR_EXPLODE = register("kinetic_detonator_explode", new KineticDetonatorExplodeCriterionTrigger());
 
     @SuppressWarnings("unchecked")
     private static  <T extends CriterionTrigger<?>> Holder<T> register(String name, T criteria) {

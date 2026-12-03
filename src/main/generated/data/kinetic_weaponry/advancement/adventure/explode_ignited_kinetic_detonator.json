@@ -1,0 +1,27 @@
+{
+  "parent": "kinetic_weaponry:adventure/manual_kinetic_impact_on_kinetic_detonator",
+  "criteria": {
+    "explode_ignited_kinetic_detonator": {
+      "trigger": "kinetic_weaponry:kinetic_detonator_explode"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.kinetic_weaponry.adventure.explode_ignited_kinetic_detonator.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:fire_charge"
+    },
+    "title": {
+      "translate": "advancements.kinetic_weaponry.adventure.explode_ignited_kinetic_detonator.title"
+    }
+  },
+  "requirements": [
+    [
+      "explode_ignited_kinetic_detonator"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

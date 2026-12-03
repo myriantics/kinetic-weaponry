@@ -9,6 +9,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -21,6 +22,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
+import net.myriantics.kinetic_weaponry.registry.advancement.KWAdvancementTriggers;
+import net.myriantics.kinetic_weaponry.registry.advancement.KWCriteriaTriggers;
 import net.myriantics.kinetic_weaponry.registry.block.KWBlocks;
 import net.myriantics.kinetic_weaponry.registry.entity.KWEntityTypes;
 import net.myriantics.kinetic_weaponry.registry.item.KWItems;
@@ -87,6 +90,9 @@ public class PrimedKineticDetonatorEntity extends PrimedTnt {
 
     @Override
     public void explode() {
+        if (this.getOwner() instanceof ServerPlayer player) {
+            KWAdvancementTriggers.triggerKineticDetonatorExplode(player, this);
+        }
         this.level().explode(
                 this,
                 Explosion.getDefaultDamageSource(this.level(), this),
