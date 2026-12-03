@@ -31,7 +31,7 @@ import net.myriantics.kinetic_weaponry.registry.block.KWBlockStateProperties;
 import net.myriantics.kinetic_weaponry.tag.KWEntityTypeTags;
 import org.jetbrains.annotations.Nullable;
 
-public class KineticAbsorptionCapacitorBlock extends Block implements KineticImpactListener {
+public class KineticAbsorptionCapacitorBlock extends Block {
 
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
     public static final BooleanProperty CHARGED = KWBlockStateProperties.CHARGED;
@@ -58,15 +58,6 @@ public class KineticAbsorptionCapacitorBlock extends Block implements KineticImp
     }
 
     @Override
-    public MeleeKineticImpactResult onMeleeKineticImpact(Level level, BlockPos pos, BlockState state, Player player, ItemStack weaponStack, Direction impactedFace, DamageSource damageSource, float impactDamage) {
-        if (impactDamage > 0 && level instanceof ServerLevel serverLevel) {
-           return MeleeKineticImpactResult.of(this.transferOrStoreCharge(serverLevel, pos, state, player).isSuccess());
-        }
-
-        return MeleeKineticImpactResult.of(!this.isCharged(state));
-    }
-
-    @Override
     protected void onProjectileHit(Level level, BlockState state, BlockHitResult hit, Projectile projectile) {
         BlockPos targetPos = hit.getBlockPos();
         if (level instanceof ServerLevel serverLevel && this.mayInputFromSide(state, hit.getDirection()) && projectile.getType().is(KWEntityTypeTags.KINETIC_ABSORPTION_CAPACITOR_CHARGING_PROJECTILES)) {
@@ -81,10 +72,6 @@ public class KineticAbsorptionCapacitorBlock extends Block implements KineticImp
                 );
             }
         }
-    }
-
-    @Override
-    public void onKineticImpact(Level level, BlockPos pos, BlockState state, float impactDamage, KineticChargeSidedTransferContext context) {
     }
 
     @Override
