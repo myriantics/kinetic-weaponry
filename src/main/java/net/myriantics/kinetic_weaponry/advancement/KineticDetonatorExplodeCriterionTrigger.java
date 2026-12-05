@@ -29,7 +29,7 @@ public class KineticDetonatorExplodeCriterionTrigger extends SimpleCriterionTrig
     public record Conditions(Optional<ContextAwarePredicate> player, Optional<ContextAwarePredicate> detonatorPredicate) implements SimpleCriterionTrigger.SimpleInstance {
         public static final Codec<Conditions> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(Conditions::player),
-                EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("detonator").forGetter(Conditions::player)
+                EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("detonator").forGetter(Conditions::detonatorPredicate)
         ).apply(instance, Conditions::new));
 
         public static Conditions createIgnitedDetonator() {

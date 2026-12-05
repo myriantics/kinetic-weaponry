@@ -2,6 +2,19 @@
   "parent": "kinetic_weaponry:adventure/manual_kinetic_impact_on_kinetic_detonator",
   "criteria": {
     "explode_ignited_kinetic_detonator": {
+      "conditions": {
+        "detonator": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "flags": {
+                "is_on_fire": true
+              }
+            }
+          }
+        ]
+      },
       "trigger": "kinetic_weaponry:kinetic_detonator_explode"
     }
   },
