@@ -7,11 +7,10 @@
     "minecraft.crossbow_bolt.AbstractArrowMixin",
     "minecraft.crossbow_bolt.ServerPlayerMixin",
     "minecraft.datagen.IntegerPropertyAccessor",
-    "minecraft.enchanting.GrindstoneMenuMixin",
-    "minecraft.enchanting.GrindstoneMenuResultSlotMixin",
+    "minecraft.enchanting.SlotMixin",
+    "minecraft.enchanting.SlotMixin$GrindstoneInputSlotMixin",
     "minecraft.enchantment_carrier.EnchantmentHelperMixin",
     "minecraft.enchantment_carrier.SetEnchantmentsFunctionMixin",
-    "minecraft.projectile_absorber.ProjectileMixin",
     "minecraft.kinetic_block.FallingBlockEntityMixin",
     "minecraft.kinetic_crossbow.CrossbowItemMixin",
     "minecraft.kinetic_interface_rail.DetectorRailBlockMixin",
@@ -26,6 +25,7 @@
     "minecraft.ominous_anvil.FallingBlockEntityAccessor",
     "minecraft.ominous_anvil.FallingBlockEntityMixin",
     "minecraft.overheat_weapon.ThrownPotionEntityMixin",
+    "minecraft.projectile_absorber.ProjectileMixin",
     "minecraft.swingable_item.LivingEntityMixin"
   ],
   "injectors": {
