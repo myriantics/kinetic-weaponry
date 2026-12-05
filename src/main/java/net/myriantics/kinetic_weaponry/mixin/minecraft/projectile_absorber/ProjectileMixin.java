@@ -30,7 +30,7 @@ public abstract class ProjectileMixin extends Entity {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/projectile/Projectile;onHitBlock(Lnet/minecraft/world/phys/BlockHitResult;)V")
     )
     private void kinetic_weaponry$discardProjectileIfAbsorbedByKineticAbsorptionCapacitor(Projectile instance, BlockHitResult result, Operation<Void> original) {
-        if (this.getType().is(KWEntityTypeTags.KINETIC_ABSORPTION_CAPACITOR_CHARGING_PROJECTILES) && this.level() instanceof ServerLevel level) {
+        if (this.level() instanceof ServerLevel level) {
             BlockPos targetPos = result.getBlockPos();
             BlockState targetState = level.getBlockState(targetPos);
             if (targetState.getBlock() instanceof ProjectileAbsorber absorber && absorber.tryAbsorbProjectile(level, targetState, targetPos, (Projectile) (Object) this, result)) {
