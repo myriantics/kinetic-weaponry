@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "kinetic_weaponry:block/kinetic_absorption_capacitor/bottom_unpowered",
+    "side": "kinetic_weaponry:block/kinetic_absorption_capacitor/side_charged_unpowered",
+    "top": "kinetic_weaponry:block/kinetic_absorption_capacitor/grate_charged"
+  }
+}

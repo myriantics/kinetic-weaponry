@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.RailShape;
+import net.myriantics.kinetic_weaponry.block.absorption_capacitor.KineticAbsorptionCapacitorBlock;
 import net.myriantics.kinetic_weaponry.block.charging_bus.KineticChargingBusBlock;
 import net.myriantics.kinetic_weaponry.block.interface_rail.KineticInterfaceRailBlock;
 import net.myriantics.kinetic_weaponry.block.pulverizer.KineticPulverizerBlock;
@@ -38,6 +39,7 @@ public class KWBlockModelProvider extends MyrrorBlockModelSubProvider {
         generatePrimedKineticDetonatorModel();
         generateFacing(KWBlocks.KINETIC_DETONATOR.value());
         generateKineticInterfaceRail(KWBlocks.KINETIC_INTERFACE_RAIL.value());
+        generateKineticAbsorptionCapacitor(KWBlocks.KINETIC_ABSORPTION_CAPACITOR.value());
 
         generateKineticRetentionModule(KWBlocks.KINETIC_RETENTION_BACKTANK.value(), KineticRetentionBacktankBlock.KINETIC_CHARGE, KWModelTemplates.STANDARD_KINETIC_RETENTION_MODULE);
         generateCreativeKineticRetentionModule(KWBlocks.CREATIVE_KINETIC_RETENTION_BACKTANK.value(), KWModelTemplates.STANDARD_KINETIC_RETENTION_MODULE);
@@ -51,6 +53,40 @@ public class KWBlockModelProvider extends MyrrorBlockModelSubProvider {
 
         generateTrialWeave(KWBlocks.TRIAL_WEAVE.value());
         generateAdornedAnvil(KWBlocks.OMINOUS_ANVIL.value());
+    }
+
+    private void generateKineticAbsorptionCapacitor(Block block) {
+        ResourceLocation baseRl = ModelLocationUtils.getModelLocation(block);
+        TextureMapping unchargedUnpoweredMapping = new TextureMapping()
+                .put(TextureSlot.TOP, baseRl.withSuffix("/grate_uncharged"))
+                .put(TextureSlot.SIDE, baseRl.withSuffix("/side_uncharged_unpowered"))
+                .put(TextureSlot.BOTTOM, baseRl.withSuffix("/bottom_unpowered"));
+        TextureMapping unchargedPoweredMapping = unchargedUnpoweredMapping
+                .copyAndUpdate(TextureSlot.SIDE, baseRl.withSuffix("/side_uncharged_powered"))
+                .put(TextureSlot.BOTTOM, baseRl.withSuffix("/bottom_powered"));
+        TextureMapping chargedUnpoweredMapping = unchargedUnpoweredMapping
+                .copyAndUpdate(TextureSlot.TOP, baseRl.withSuffix("/grate_charged"))
+                .put(TextureSlot.SIDE, baseRl.withSuffix("/side_charged_unpowered"));
+        TextureMapping chargedPoweredMapping = chargedUnpoweredMapping
+                .copyAndUpdate(TextureSlot.SIDE, baseRl.withSuffix("/side_charged_powered"))
+                .put(TextureSlot.BOTTOM, baseRl.withSuffix("/bottom_powered"));
+
+        ResourceLocation unchargedUnpoweredRl = ModelTemplates.CUBE_BOTTOM_TOP.createWithSuffix(block, "/uncharged_unpowered", unchargedUnpoweredMapping, this.generators.modelOutput);
+        ResourceLocation unchargedPoweredRl = ModelTemplates.CUBE_BOTTOM_TOP.createWithSuffix(block, "/uncharged_powered", unchargedPoweredMapping, this.generators.modelOutput);
+        ResourceLocation chargedUnpoweredRl = ModelTemplates.CUBE_BOTTOM_TOP.createWithSuffix(block, "/charged_unpowered", chargedUnpoweredMapping, this.generators.modelOutput);
+        ResourceLocation chargedPoweredRl = ModelTemplates.CUBE_BOTTOM_TOP.createWithSuffix(block, "/charged_powered", chargedPoweredMapping, this.generators.modelOutput);
+
+        this.generators.delegateItemModel(block, unchargedUnpoweredRl);
+
+        this.generators.blockStateOutput.accept(MultiVariantGenerator.multiVariant(block)
+                .with(createUpDefaultRotationStates())
+                .with(PropertyDispatch.properties(KineticAbsorptionCapacitorBlock.CHARGED, KineticAbsorptionCapacitorBlock.POWERED)
+                        .select(false, false, modelVariant(unchargedUnpoweredRl))
+                        .select(false, true, modelVariant(unchargedPoweredRl))
+                        .select(true, false, modelVariant(chargedUnpoweredRl))
+                        .select(true, true, modelVariant(chargedPoweredRl))
+                )
+        );
     }
 
     private void generateAdornedAnvil(Block block) {

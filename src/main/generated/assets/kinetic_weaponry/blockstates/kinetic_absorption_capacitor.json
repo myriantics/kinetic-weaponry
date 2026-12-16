@@ -1,0 +1,104 @@
+{
+  "variants": {
+    "charged=false,facing=down,powered=false": {
+      "model": "kinetic_weaponry:block/kinetic_absorption_capacitor/uncharged_unpowered",
+      "x": 180
+    },
+    "charged=false,facing=down,powered=true": {
+      "model": "kinetic_weaponry:block/kinetic_absorption_capacitor/uncharged_powered",
+      "x": 180
+    },
+    "charged=false,facing=east,powered=false": {
+      "model": "kinetic_weaponry:block/kinetic_absorption_capacitor/uncharged_unpowered",
+      "x": 90,
+      "y": 90
+    },
+    "charged=false,facing=east,powered=true": {
+      "model": "kinetic_weaponry:block/kinetic_absorption_capacitor/uncharged_powered",
+      "x": 90,
+      "y": 90
+    },
+    "charged=false,facing=north,powered=false": {
+      "model": "kinetic_weaponry:block/kinetic_absorption_capacitor/uncharged_unpowered",
+      "x": 90
+    },
+    "charged=false,facing=north,powered=true": {
+      "model": "kinetic_weaponry:block/kinetic_absorption_capacitor/uncharged_powered",
+      "x": 90
+    },
+    "charged=false,facing=south,powered=false": {
+      "model": "kinetic_weaponry:block/kinetic_absorption_capacitor/uncharged_unpowered",
+      "x": 270
+    },
+    "charged=false,facing=south,powered=true": {
+      "model": "kinetic_weaponry:block/kinetic_absorption_capacitor/uncharged_powered",
+      "x": 270
+    },
+    "charged=false,facing=up,powered=false": {
+      "model": "kinetic_weaponry:block/kinetic_absorption_capacitor/uncharged_unpowered"
+    },
+    "charged=false,facing=up,powered=true": {
+      "model": "kinetic_weaponry:block/kinetic_absorption_capacitor/uncharged_powered"
+    },
+    "charged=false,facing=west,powered=false": {
+      "model": "kinetic_weaponry:block/kinetic_absorption_capacitor/uncharged_unpowered",
+      "x": 90,
+      "y": 270
+    },
+    "charged=false,facing=west,powered=true": {
+      "model": "kinetic_weaponry:block/kinetic_absorption_capacitor/uncharged_powered",
+      "x": 90,
+      "y": 270
+    },
+    "charged=true,facing=down,powered=false": {
+      "model": "kinetic_weaponry:block/kinetic_absorption_capacitor/charged_unpowered",
+      "x": 180
+    },
+    "charged=true,facing=down,powered=true": {
+      "model": "kinetic_weaponry:block/kinetic_absorption_capacitor/charged_powered",
+      "x": 180
+    },
+    "charged=true,facing=east,powered=false": {
+      "model": "kinetic_weaponry:block/kinetic_absorption_capacitor/charged_unpowered",
+      "x": 90,
+      "y": 90
+    },
+    "charged=true,facing=east,powered=true": {
+      "model": "kinetic_weaponry:block/kinetic_absorption_capacitor/charged_powered",
+      "x": 90,
+      "y": 90
+    },
+    "charged=true,facing=north,powered=false": {
+      "model": "kinetic_weaponry:block/kinetic_absorption_capacitor/charged_unpowered",
+      "x": 90
+    },
+    "charged=true,facing=north,powered=true": {
+      "model": "kinetic_weaponry:block/kinetic_absorption_capacitor/charged_powered",
+      "x": 90
+    },
+    "charged=true,facing=south,powered=false": {
+      "model": "kinetic_weaponry:block/kinetic_absorption_capacitor/charged_unpowered",
+      "x": 270
+    },
+    "charged=true,facing=south,powered=true": {
+      "model": "kinetic_weaponry:block/kinetic_absorption_capacitor/charged_powered",
+      "x": 270
+    },
+    "charged=true,facing=up,powered=false": {
+      "model": "kinetic_weaponry:block/kinetic_absorption_capacitor/charged_unpowered"
+    },
+    "charged=true,facing=up,powered=true": {
+      "model": "kinetic_weaponry:block/kinetic_absorption_capacitor/charged_powered"
+    },
+    "charged=true,facing=west,powered=false": {
+      "model": "kinetic_weaponry:block/kinetic_absorption_capacitor/charged_unpowered",
+      "x": 90,
+      "y": 270
+    },
+    "charged=true,facing=west,powered=true": {
+      "model": "kinetic_weaponry:block/kinetic_absorption_capacitor/charged_powered",
+      "x": 90,
+      "y": 270
+    }
+  }
+}
