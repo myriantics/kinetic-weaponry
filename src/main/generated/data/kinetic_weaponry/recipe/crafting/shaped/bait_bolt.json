@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "kinetic_weaponry/crossbow_bolts",
+  "key": {
+    "P": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "minecraft:fishing_rod"
+    }
+  },
+  "pattern": [
+    "P",
+    "R"
+  ],
+  "result": {
+    "count": 4,
+    "id": "kinetic_weaponry:bait_bolt"
+  }
+}

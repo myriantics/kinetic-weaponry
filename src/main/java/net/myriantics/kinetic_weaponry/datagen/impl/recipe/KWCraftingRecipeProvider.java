@@ -107,6 +107,26 @@ public class KWCraftingRecipeProvider extends CraftingRecipeProvider {
         addKineticRetentionBacktankRecipe(KWItems.KINETIC_RETENTION_BACKTANK, Items.WAXED_COPPER_BULB);
         addKineticRetentionHeadgearRecipe(KWItems.KINETIC_RETENTION_HEADGEAR, Items.COPPER_BULB);
         addKineticRetentionHeadgearRecipe(KWItems.KINETIC_RETENTION_HEADGEAR, Items.WAXED_COPPER_BULB);
+        addCrossbowBoltRecipe(Items.BLAZE_ROD, Items.GOLD_INGOT, KWItems.BLAZING_BOLT.value());
+        addCrossbowBoltRecipe(Items.BREEZE_ROD, Items.COPPER_INGOT, KWItems.BREEZY_BOLT.value());
+        addCrossbowBoltRecipe(Items.FISHING_ROD, Items.IRON_INGOT, KWItems.BAIT_BOLT.value());
+        addCrossbowBoltRecipe(Items.END_ROD, Items.DIAMOND, KWItems.ABYSSAL_BOLT.value());
+        addCrossbowBoltRecipe(Items.LIGHTNING_ROD, Items.QUARTZ, KWItems.ZAP_BOLT.value());
+    }
+
+    protected void addCrossbowBoltRecipe(Item rodItem, Item pointItem, Item outputItem) {
+        addShapedCraftingRecipe(
+                new String[] {
+                        "P",
+                        "R"
+                },
+                new ItemStack(outputItem, 4),
+                builder -> builder
+                        .associate('R', rodItem)
+                        .associate('P', pointItem)
+                        .category(CraftingBookCategory.EQUIPMENT)
+                        .group("kinetic_weaponry/crossbow_bolts")
+        );
     }
 
     private void addKineticCrossbowRecipe(Item chiseledBlock) {

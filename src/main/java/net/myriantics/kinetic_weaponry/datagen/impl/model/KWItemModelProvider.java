@@ -25,6 +25,7 @@ public class KWItemModelProvider extends MyrrorItemModelSubProvider {
         generateKineticCrossbow();
         generateKineticRetentionBacktank();
         addSimpleItem(KWItems.TRIAL_TWINE.value());
+        addSimpleItem(KWItems.KINETIC_CHARGING_BUS_MINECART.value());
     }
 
     private void generateKineticCrossbow() {
