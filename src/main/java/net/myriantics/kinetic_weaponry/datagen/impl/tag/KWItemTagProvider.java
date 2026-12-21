@@ -69,6 +69,8 @@ public class KWItemTagProvider extends FabricTagProvider<Item> {
                 .add(Items.WAXED_WEATHERED_COPPER_GRATE)
                 .add(Items.WAXED_OXIDIZED_COPPER_GRATE)
         ;
+        getOrCreateTagBuilder(KWItemTags.KINETIC_CROSSBOW_PROJECTILES)
+                .addOptionalTag(KWItemTags.CROSSBOW_BOLTS);
         getOrCreateTagBuilder(KWItemTags.CROSSBOW_BOLTS)
                 .add(KWItems.BLAZING_BOLT.value())
                 .add(KWItems.BREEZY_BOLT.value())

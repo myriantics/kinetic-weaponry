@@ -25,10 +25,19 @@ public class KWEntityTypeTagProvider extends FabricTagProvider<EntityType<?>> {
         getOrCreateTagBuilder(KWEntityTypeTags.TRIAL_TWINE_DROP_TRIGGERING_ATTACKERS)
                 .add(EntityType.BREEZE);
         getOrCreateTagBuilder(ConventionalEntityTypeTags.MINECARTS)
-                .add(KWEntityTypes.KINETIC_CHARGING_BUS_MINECART.value());
+                .add(KWEntityTypes.KINETIC_CHARGING_BUS_MINECART.value())
+                .add(KWEntityTypes.CREATIVE_KINETIC_CHARGING_BUS_MINECART.value());
         getOrCreateTagBuilder(KWEntityTypeTags.KINETIC_ABSORPTION_CAPACITOR_CHARGING_PROJECTILES)
                 .add(EntityType.WIND_CHARGE)
                 .add(EntityType.BREEZE_WIND_CHARGE)
                 .add(KWEntityTypes.BREEZY_BOLT.value());
+        getOrCreateTagBuilder(EntityTypeTags.IMPACT_PROJECTILES)
+                .addOptionalTag(KWEntityTypeTags.CROSSBOW_BOLTS);
+        getOrCreateTagBuilder(KWEntityTypeTags.CROSSBOW_BOLTS)
+                .add(KWEntityTypes.BLAZING_BOLT.value())
+                .add(KWEntityTypes.BREEZY_BOLT.value())
+                .add(KWEntityTypes.BAIT_BOLT.value())
+                .add(KWEntityTypes.ABYSSAL_BOLT.value())
+                .add(KWEntityTypes.ZAP_BOLT.value());
     }
 }

@@ -30,7 +30,7 @@ import java.util.function.Predicate;
 
 public class KineticCrossbowItem extends CrossbowItem implements SwingableItem, SimpleKineticItem {
 
-    public static final Predicate<ItemStack> CROSSBOW_BOLTS = (itemStack) -> itemStack.is(KWItemTags.CROSSBOW_BOLTS);
+    public static final Predicate<ItemStack> PROJECTILES = (itemStack) -> itemStack.is(KWItemTags.KINETIC_CROSSBOW_PROJECTILES);
 
     public KineticCrossbowItem(Properties properties) {
         super(properties);
@@ -49,7 +49,7 @@ public class KineticCrossbowItem extends CrossbowItem implements SwingableItem, 
         int oldCharge = this.getCharge(swungStack);
         int maxCharge = this.getMaxCharge(swungStack);
 
-        if (storage != null && oldCharge < maxCharge && !projectiles.isEmpty()) {
+        if (!livingEntity.level().isClientSide() && storage != null && oldCharge < maxCharge && !projectiles.isEmpty()) {
             try (Transaction tx = Transaction.openOuter()) {
                 long extracted = this.extractChargeFromEntity(livingEntity,1, tx);
                 if (extracted > 0) {
@@ -79,12 +79,12 @@ public class KineticCrossbowItem extends CrossbowItem implements SwingableItem, 
 
     @Override
     public Predicate<ItemStack> getSupportedHeldProjectiles() {
-        return CROSSBOW_BOLTS;
+        return PROJECTILES;
     }
 
     @Override
     public Predicate<ItemStack> getAllSupportedProjectiles() {
-        return CROSSBOW_BOLTS;
+        return PROJECTILES;
     }
 
     @Override

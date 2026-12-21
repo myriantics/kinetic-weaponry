@@ -12,6 +12,7 @@ public abstract class KWItemTags {
     public static final TagKey<Item> KINETIC_CHARGING_BUSES = create("kinetic_charging_bus");
     public static final TagKey<Item> HEAT_SINKS = create("heat_sinks");
     public static final TagKey<Item> CROSSBOW_BOLTS = create("crossbow_bolts");
+    public static final TagKey<Item> KINETIC_CROSSBOW_PROJECTILES = create("kinetic_crossbow_projectiles");
     public static final TagKey<Item> KINETIC_CROSSBOW_REPAIR_ITEMS = create("kinetic_crossbow_repair_items");
     public static final TagKey<Item> KINETIC_SHORTBOW_REPAIR_ITEMS = create("kinetic_shortbow_repair_items");
     public static final TagKey<Item> CAPS_STACK_SIZE_AT_ONE_IN_GRINDSTONE = create("caps_stack_size_at_one_in_grindstone");
