@@ -20,6 +20,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
+import net.myriantics.kinetic_weaponry.registry.advancement.KWAdvancementTriggers;
 import net.myriantics.kinetic_weaponry.registry.item.KWDataComponents;
 import net.myriantics.kinetic_weaponry.registry.misc.KWSoundEvents;
 import net.myriantics.kinetic_weaponry.tag.KWItemTags;
@@ -148,6 +149,9 @@ public class KineticShortbowItem extends ProjectileWeaponItem implements SimpleK
                             1.0F,
                             1.0F / (player.getRandom().nextFloat() * 0.4F + 1.2F) * 0.5F
                     );
+                    if (player instanceof ServerPlayer serverPlayer) {
+                        KWAdvancementTriggers.triggerKineticItemCharge(serverPlayer, usedStack);
+                    }
                     tx.commit();
                     return InteractionResultHolder.success(usedStack);
                 } else {
