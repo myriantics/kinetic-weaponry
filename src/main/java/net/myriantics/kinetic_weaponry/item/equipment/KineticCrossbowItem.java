@@ -108,7 +108,7 @@ public class KineticCrossbowItem extends CrossbowItem implements SwingableItem, 
 
     @Override
     public boolean canAttackBlock(BlockState state, Level level, BlockPos pos, Player player) {
-        return player.getMainHandItem().getOrDefault(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY).isEmpty();
+        return !player.isCreative() || player.getMainHandItem().getOrDefault(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY).isEmpty();
     }
 
     public ItemStack getDefaultProjectile() {

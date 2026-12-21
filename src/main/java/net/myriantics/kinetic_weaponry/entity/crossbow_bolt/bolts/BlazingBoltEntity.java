@@ -6,6 +6,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.AbstractCrossbowBoltEntity;
 import net.myriantics.kinetic_weaponry.registry.entity.KWEntityTypes;
 import net.myriantics.kinetic_weaponry.registry.item.KWItems;
@@ -49,7 +50,7 @@ public class BlazingBoltEntity extends AbstractCrossbowBoltEntity {
     }
 
     @Override
-    public void runEndpointEffects() {
+    public void runEndpointEffects(HitResult result) {
         Level level = this.level();
         boolean charged = this.getKineticCharge() > 0;
         if (charged && !this.level().isClientSide()) {

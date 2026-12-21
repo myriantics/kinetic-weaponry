@@ -73,7 +73,8 @@ public class KWItemTagProvider extends FabricTagProvider<Item> {
                 .add(KWItems.BLAZING_BOLT.value())
                 .add(KWItems.BREEZY_BOLT.value())
                 .add(KWItems.BAIT_BOLT.value())
-                .add(KWItems.ABYSSAL_BOLT.value());
+                .add(KWItems.ABYSSAL_BOLT.value())
+                .add(KWItems.ZAP_BOLT.value());
         getOrCreateTagBuilder(KWItemTags.KINETIC_SHORTBOW_REPAIR_ITEMS)
                 .add(KWItems.TRIAL_TWINE.value());
         getOrCreateTagBuilder(KWItemTags.KINETIC_CROSSBOW_REPAIR_ITEMS)

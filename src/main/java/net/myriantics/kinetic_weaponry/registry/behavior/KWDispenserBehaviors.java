@@ -22,6 +22,7 @@ public abstract class KWDispenserBehaviors {
         registerProjectile(KWItems.BREEZY_BOLT, ProjectileDispenseBehavior::new);
         registerProjectile(KWItems.BAIT_BOLT, ProjectileDispenseBehavior::new);
         registerProjectile(KWItems.ABYSSAL_BOLT, ProjectileDispenseBehavior::new);
+        registerProjectile(KWItems.ZAP_BOLT, ProjectileDispenseBehavior::new);
     }
 
     private static void registerProjectile(Holder<Item> holder, Function<Item, ProjectileDispenseBehavior> ctor) {

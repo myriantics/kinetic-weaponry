@@ -21,6 +21,7 @@ public class KWEntityRenderers {
         register(KWEntityTypes.BREEZY_BOLT.value(), CrossbowBoltRenderer::new);
         register(KWEntityTypes.BAIT_BOLT.value(), CrossbowBoltRenderer::new);
         register(KWEntityTypes.ABYSSAL_BOLT.value(), CrossbowBoltRenderer::new);
+        register(KWEntityTypes.ZAP_BOLT.value(), CrossbowBoltRenderer::new);
         register(KWEntityTypes.KINETIC_CHARGING_BUS_MINECART.value(), (context) -> new MinecartRenderer<>(context, ModelLayers.MINECART));
         register(KWEntityTypes.CREATIVE_KINETIC_CHARGING_BUS_MINECART.value(), (context) -> new MinecartRenderer<>(context, ModelLayers.MINECART));
         register(KWEntityTypes.KINETIC_IMPACT_HANDLER.value(), NoopRenderer::new);

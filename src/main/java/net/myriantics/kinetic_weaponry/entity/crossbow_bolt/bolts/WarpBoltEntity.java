@@ -18,8 +18,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.portal.DimensionTransition;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.myriantics.kinetic_weaponry.KWCommon;
 import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.AbstractCrossbowBoltEntity;
 import net.myriantics.kinetic_weaponry.mixin.minecraft.crossbow_bolt.ThrownEnderpearlInvoker;
 import net.myriantics.kinetic_weaponry.registry.entity.KWEntityTypes;
@@ -78,7 +78,7 @@ public class WarpBoltEntity extends AbstractCrossbowBoltEntity {
     }
 
     @Override
-    public void runEndpointEffects() {
+    public void runEndpointEffects(HitResult result) {
         if (!(this.level() instanceof ServerLevel level)) {
             return;
         }

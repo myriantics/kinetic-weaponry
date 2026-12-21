@@ -67,6 +67,7 @@ public abstract class KWItemGroups {
                     output.accept(KWItems.BREEZY_BOLT.value());
                     output.accept(KWItems.BAIT_BOLT.value());
                     output.accept(KWItems.ABYSSAL_BOLT.value());
+                    output.accept(KWItems.ZAP_BOLT.value());
                 });
             }
     );

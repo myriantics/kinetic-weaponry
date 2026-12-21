@@ -1,6 +1,5 @@
 package net.myriantics.kinetic_weaponry.mixin.minecraft.crossbow_bolt;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.entity.EntityType;
@@ -8,7 +7,6 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.Vec3;
 import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.AbstractCrossbowBoltEntity;
 import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.bolts.WarpBoltEntity;
 import org.objectweb.asm.Opcodes;
@@ -34,7 +32,7 @@ public abstract class AbstractArrowMixin extends Projectile {
         }
     }
 
-    @WrapOperation(
+    @Inject(
             method = "onHitEntity",
             slice = @Slice(
                     from = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/projectile/AbstractArrow;getPierceLevel()B"),
@@ -42,14 +40,13 @@ public abstract class AbstractArrowMixin extends Projectile {
             ),
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/projectile/AbstractArrow;discard()V")
     )
-    private void kinetic_weaponry$triggerEndpointEffects(AbstractArrow instance, Operation<Void> original) {
-        if (instance instanceof AbstractCrossbowBoltEntity crossbowBolt) {
-            crossbowBolt.runEndpointEffects();
+    private void kinetic_weaponry$triggerEndpointEffects(EntityHitResult result, CallbackInfo ci) {
+        if ((Object) this instanceof AbstractCrossbowBoltEntity crossbowBolt) {
+            crossbowBolt.runEndpointEffects(result);
         }
-        original.call(instance);
     }
 
-    @WrapOperation(
+    @Inject(
             method = "onHitEntity",
             slice = @Slice(
                     from = @At(value = "FIELD", target = "Lnet/minecraft/advancements/CriteriaTriggers;KILLED_BY_CROSSBOW:Lnet/minecraft/advancements/critereon/KilledByCrossbowTrigger;", opcode = Opcodes.GETSTATIC),
@@ -57,11 +54,10 @@ public abstract class AbstractArrowMixin extends Projectile {
             ),
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/projectile/AbstractArrow;discard()V")
     )
-    private void kinetic_weaponry$triggerEndpointEffects2(AbstractArrow instance, Operation<Void> original) {
-        if (instance instanceof AbstractCrossbowBoltEntity crossbowBolt) {
-            crossbowBolt.runEndpointEffects();
+    private void kinetic_weaponry$triggerEndpointEffects2(EntityHitResult result, CallbackInfo ci) {
+        if ((Object) this instanceof AbstractCrossbowBoltEntity crossbowBolt) {
+            crossbowBolt.runEndpointEffects(result);
         }
-        original.call(instance);
     }
 
     @Inject(

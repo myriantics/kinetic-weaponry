@@ -14,6 +14,7 @@ import net.minecraft.world.level.ExplosionDamageCalculator;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.SimpleExplosionDamageCalculator;
 import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.AbstractCrossbowBoltEntity;
 import net.myriantics.kinetic_weaponry.registry.entity.KWEntityTypes;
@@ -67,7 +68,7 @@ public class BreezyBoltEntity extends AbstractCrossbowBoltEntity {
     }
 
     @Override
-    public void runEndpointEffects() {
+    public void runEndpointEffects(HitResult result) {
         Level level = this.level();
         boolean charged = this.getKineticCharge() > 0;
         if (charged && !this.level().isClientSide()) {

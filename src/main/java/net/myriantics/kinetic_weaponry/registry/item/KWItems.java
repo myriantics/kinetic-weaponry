@@ -11,10 +11,7 @@ import net.myriantics.kinetic_weaponry.KWCommon;
 import net.myriantics.kinetic_weaponry.block.retention_module.headgear.AbstractKineticRetentionHeadgearBlock;
 import net.myriantics.kinetic_weaponry.block.retention_module.headgear.KineticRetentionHeadgearBlock;
 import net.myriantics.kinetic_weaponry.block.retention_module.backtank.KineticRetentionBacktankBlock;
-import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.bolts.BlazingBoltEntity;
-import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.bolts.BreezyBoltEntity;
-import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.bolts.RetractingBoltEntity;
-import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.bolts.WarpBoltEntity;
+import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.bolts.*;
 import net.myriantics.kinetic_weaponry.entity.minecart.KWMinecartType;
 import net.myriantics.kinetic_weaponry.item.ammo.CrossbowBoltItem;
 import net.myriantics.kinetic_weaponry.item.blockitem.EnchantableBlockItem;
@@ -229,6 +226,12 @@ public abstract class KWItems {
     public static final Holder<Item> ABYSSAL_BOLT = register(
             "abyssal_bolt",
             properties -> new CrossbowBoltItem(properties, WarpBoltEntity::new, WarpBoltEntity::new),
+            new Item.Properties()
+    );
+
+    public static final Holder<Item> ZAP_BOLT = register(
+            "zap_bolt",
+            properties -> new CrossbowBoltItem(properties, ZapBoltEntity::new, ZapBoltEntity::new),
             new Item.Properties()
     );
 

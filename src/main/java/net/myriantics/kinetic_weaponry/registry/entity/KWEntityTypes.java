@@ -8,10 +8,7 @@ import net.myriantics.kinetic_weaponry.KWCommon;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.AbstractCrossbowBoltEntity;
-import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.bolts.BlazingBoltEntity;
-import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.bolts.BreezyBoltEntity;
-import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.bolts.RetractingBoltEntity;
-import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.bolts.WarpBoltEntity;
+import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.bolts.*;
 import net.myriantics.kinetic_weaponry.entity.internal.KineticImpactHandlerEntity;
 import net.myriantics.kinetic_weaponry.entity.minecart.charging_bus.CreativeMinecartKineticChargingBusEntity;
 import net.myriantics.kinetic_weaponry.entity.minecart.charging_bus.MinecartKineticChargingBusEntity;
@@ -45,6 +42,13 @@ public abstract class KWEntityTypes {
     public static final Holder<EntityType<WarpBoltEntity>> ABYSSAL_BOLT = register(
             "abyssal_bolt",
             WarpBoltEntity::new,
+            MobCategory.MISC,
+            KWEntityTypes::crossbowBolt
+    );
+
+    public static final Holder<EntityType<ZapBoltEntity>> ZAP_BOLT = register(
+            "zap_bolt",
+            ZapBoltEntity::new,
             MobCategory.MISC,
             KWEntityTypes::crossbowBolt
     );

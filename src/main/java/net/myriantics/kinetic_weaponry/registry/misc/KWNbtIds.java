@@ -12,6 +12,9 @@ public abstract class KWNbtIds {
     public static final String EXPLOSION_POWER = of("explosion_power");
     public static final String DIRECTION = of("direction");
     public static final String PIERCED_ENTITY_UUIDS_WITH_EXPIRIES = of("pierced_entity_uuids_with_expiries");
+    public static final String NEXT_ALLOWED_STRIKE_TIMESTAMP = of("next_allowed_strike_timestamp");
+    public static final String HAS_DEALT_TRUE_DAMAGE = of("has_dealth_true_damage");
+    public static final String LAST_HURT_ENTITY_UUID = of("last_hurt_entity_uuid");
 
     private static String of(String name) {
         return KWCommon.locate(name).toString();
