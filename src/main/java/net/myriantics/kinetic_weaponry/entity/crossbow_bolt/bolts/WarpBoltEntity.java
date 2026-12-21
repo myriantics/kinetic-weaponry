@@ -19,23 +19,26 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.Vec3;
+import net.myriantics.kinetic_weaponry.KWCommon;
 import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.AbstractCrossbowBoltEntity;
 import net.myriantics.kinetic_weaponry.mixin.minecraft.crossbow_bolt.ThrownEnderpearlInvoker;
 import net.myriantics.kinetic_weaponry.registry.entity.KWEntityTypes;
+import net.myriantics.kinetic_weaponry.registry.item.KWItems;
 import net.myriantics.kinetic_weaponry.registry.misc.KWNbtIds;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Function;
 
 public class WarpBoltEntity extends AbstractCrossbowBoltEntity {
 
-    private static final Codec<Map<UUID, Integer>> PIERCED_ENTITY_TP_EXPIRY_MAP_CODEC = Codec.unboundedMap(
-            UUIDUtil.CODEC,
+    private static final Codec<HashMap<UUID, Integer>> PIERCED_ENTITY_TP_EXPIRY_MAP_CODEC = Codec.unboundedMap(
+            UUIDUtil.STRING_CODEC,
             Codec.INT
-    );
-    private Map<UUID, Integer> piercedEntityTpExpiryMap = null;
+    ).xmap(HashMap::new, Function.identity());
+    private HashMap<UUID, Integer> piercedEntityTpExpiryMap = null;
 
     public WarpBoltEntity(EntityType<? extends AbstractCrossbowBoltEntity> entityType, Level level) {
         super(entityType, level);
@@ -59,6 +62,9 @@ public class WarpBoltEntity extends AbstractCrossbowBoltEntity {
     }
 
     public void tagEntityForWarp(Entity entity) {
+        if (this.getKineticCharge() <= 0) {
+            return;
+        }
         if (this.piercedEntityTpExpiryMap == null) {
             this.piercedEntityTpExpiryMap = new HashMap<>();
         }
@@ -79,43 +85,47 @@ public class WarpBoltEntity extends AbstractCrossbowBoltEntity {
         @Nullable Entity owner = this.getOwner();
         boolean hasPlayer = false;
         int successes = 0;
-        if (this.mayTeleportEntity(level, owner)) {
+        if (this.getKineticCharge() > 0) {
+
+            if (this.mayTeleportEntity(level, owner)) {
+                successes++;
+                hasPlayer |= owner instanceof Player;
+            }
+            if (this.piercedEntityTpExpiryMap != null) {
+                for (Map.Entry<UUID, Integer> entry : this.piercedEntityTpExpiryMap.entrySet()) {
+                    @Nullable Entity teleported = level.getEntity(entry.getKey());
+                    if (teleported == null || teleported.tickCount > entry.getValue()) {
+                        continue;
+                    }
+                    if (this.tryTeleportEntity(level, teleported)) {
+                        successes++;
+                        hasPlayer |= teleported instanceof Player;
+                    }
+                }
+            }
+
+            if (owner != null && hasPlayer) {
+                this.trySpawnEndermite(level, 0.05f * successes, owner.position(), owner.getXRot(), owner.getYRot());
+            }
+
+            if (owner != null && hasPlayer && this.random.nextFloat() < (0.05F * successes) && level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)) {
+                Endermite endermite = EntityType.ENDERMITE.create(level);
+                if (endermite != null) {
+                    endermite.moveTo(owner.getX(), owner.getY(), owner.getZ(), owner.getYRot(), owner.getXRot());
+                    level.addFreshEntity(endermite);
+                }
+            }
+
+            if (owner != null) {
+                this.teleportEntityToCenter(level, owner);
+            }
+        }
+
+        if (!this.isRemoved() && successes <= 1 && this.trySpawnEndermite(level, 0.025f, this.getEyePosition(), this.getXRot(), this.getYRot())) {
             successes++;
-            hasPlayer |= owner instanceof Player;
-        }
-        if (this.piercedEntityTpExpiryMap != null) {
-            for (Map.Entry<UUID, Integer> entry : this.piercedEntityTpExpiryMap.entrySet()) {
-                @Nullable Entity teleported = level.getEntity(entry.getKey());
-                if (teleported == null || teleported.tickCount > entry.getValue()) {
-                    continue;
-                }
-                if (this.tryTeleportEntity(level, teleported)) {
-                    successes++;
-                    hasPlayer |= teleported instanceof Player;
-                }
-            }
         }
 
-        if (owner != null && hasPlayer) {
-            this.trySpawnEndermite(level, 0.05f * successes, owner.position(), owner.getXRot(), owner.getYRot());
-        }
-
-        if (owner != null && hasPlayer && this.random.nextFloat() < (0.05F * successes) && level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)) {
-            Endermite endermite = EntityType.ENDERMITE.create(level);
-            if (endermite != null) {
-                endermite.moveTo(owner.getX(), owner.getY(), owner.getZ(), owner.getYRot(), owner.getXRot());
-                level.addFreshEntity(endermite);
-            }
-        }
-
-        if (owner != null) {
-            this.teleportEntityToCenter(level, owner);
-        }
         if (successes > 0) {
-            this.discard();
-        }
-
-        if (!this.isRemoved() && this.trySpawnEndermite(level, 0.025f, this.getEyePosition(), this.getXRot(), this.getYRot())) {
             this.discard();
         }
     }
@@ -185,8 +195,8 @@ public class WarpBoltEntity extends AbstractCrossbowBoltEntity {
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         if (this.piercedEntityTpExpiryMap != null && !this.piercedEntityTpExpiryMap.isEmpty()) {
-            PIERCED_ENTITY_TP_EXPIRY_MAP_CODEC.encode(this.piercedEntityTpExpiryMap, NbtOps.INSTANCE, new CompoundTag()).ifSuccess((tag) ->
-                    compound.put(KWNbtIds.PIERCED_ENTITY_UUIDS_WITH_EXPIRIES, tag)
+            PIERCED_ENTITY_TP_EXPIRY_MAP_CODEC.encode(this.piercedEntityTpExpiryMap, NbtOps.INSTANCE, new CompoundTag()).ifSuccess(tag ->
+                compound.put(KWNbtIds.PIERCED_ENTITY_UUIDS_WITH_EXPIRIES, tag)
             );
         }
     }
@@ -201,6 +211,6 @@ public class WarpBoltEntity extends AbstractCrossbowBoltEntity {
 
     @Override
     protected ItemStack getDefaultPickupItem() {
-        return null;
+        return new ItemStack(KWItems.ABYSSAL_BOLT);
     }
 }

@@ -60,7 +60,7 @@ public abstract class AbstractCrossbowBoltEntity extends AbstractArrow {
 
     @Override
     public boolean isNoGravity() {
-        return this.raycastTicks > 0;
+        return super.isNoGravity() || this.raycastTicks > 0;
     }
 
     @Override
@@ -87,17 +87,19 @@ public abstract class AbstractCrossbowBoltEntity extends AbstractArrow {
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         compound.putInt(KWNbtIds.KINETIC_CHARGE, this.getKineticCharge());
-        compound.putInt(KWNbtIds.RAYCAST_TICKS, this.raycastTicks);
+        if (this.raycastTicks > 0) {
+            compound.putInt(KWNbtIds.RAYCAST_TICKS, this.raycastTicks);
+        }
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         if (compound.contains(KWNbtIds.KINETIC_CHARGE, Tag.TAG_INT)) {
-            this.setKineticCharge(compound.getInt(KWNbtIds.KINETIC_CHARGE));
+            this.setKineticCharge(Math.max(compound.getInt(KWNbtIds.KINETIC_CHARGE), 0));
         }
         if (compound.contains(KWNbtIds.RAYCAST_TICKS, Tag.TAG_INT)) {
-            this.raycastTicks = compound.getInt(KWNbtIds.RAYCAST_TICKS);
+            this.raycastTicks = Math.max(compound.getInt(KWNbtIds.RAYCAST_TICKS), 0);
         }
     }
 }

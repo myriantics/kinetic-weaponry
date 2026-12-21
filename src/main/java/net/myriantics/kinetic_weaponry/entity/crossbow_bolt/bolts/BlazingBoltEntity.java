@@ -36,6 +36,7 @@ public class BlazingBoltEntity extends AbstractCrossbowBoltEntity {
     @Override
     protected void onHitEntity(EntityHitResult result) {
         super.onHitEntity(result);
+        result.getEntity().igniteForSeconds(5.0f * (1 + this.getKineticCharge()));
     }
 
     @Override
