@@ -93,7 +93,7 @@ public class KineticCrossbowItem extends CrossbowItem implements SwingableItem, 
         int charge = this.getCharge(weapon);
         if (projectile instanceof AbstractCrossbowBoltEntity crossbowBolt) {
             crossbowBolt.setKineticCharge(charge);
-            crossbowBolt.setAntigravTicks(charge * 10);
+            crossbowBolt.setRaycastTicks(charge * 4);
         }
         projectile.addDeltaMovement(projectile.getDeltaMovement().scale(0.1 * charge));
         return projectile;

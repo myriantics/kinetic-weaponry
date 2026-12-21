@@ -11,8 +11,10 @@ import net.myriantics.kinetic_weaponry.KWCommon;
 import net.myriantics.kinetic_weaponry.block.retention_module.headgear.AbstractKineticRetentionHeadgearBlock;
 import net.myriantics.kinetic_weaponry.block.retention_module.headgear.KineticRetentionHeadgearBlock;
 import net.myriantics.kinetic_weaponry.block.retention_module.backtank.KineticRetentionBacktankBlock;
-import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.BlazingBoltEntity;
-import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.BreezyBoltEntity;
+import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.bolts.BlazingBoltEntity;
+import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.bolts.BreezyBoltEntity;
+import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.bolts.RetractingBoltEntity;
+import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.bolts.WarpBoltEntity;
 import net.myriantics.kinetic_weaponry.entity.minecart.KWMinecartType;
 import net.myriantics.kinetic_weaponry.item.ammo.CrossbowBoltItem;
 import net.myriantics.kinetic_weaponry.item.blockitem.EnchantableBlockItem;
@@ -208,13 +210,25 @@ public abstract class KWItems {
 
     public static final Holder<Item> BLAZING_BOLT = register(
             "blazing_bolt",
-            (properties -> new CrossbowBoltItem(properties, BlazingBoltEntity::new, BlazingBoltEntity::new)),
+            properties -> new CrossbowBoltItem(properties, BlazingBoltEntity::new, BlazingBoltEntity::new),
             new Item.Properties()
     );
 
     public static final Holder<Item> BREEZY_BOLT = register(
             "breezy_bolt",
-            (properties -> new CrossbowBoltItem(properties, BreezyBoltEntity::new, BreezyBoltEntity::new)),
+            properties -> new CrossbowBoltItem(properties, BreezyBoltEntity::new, BreezyBoltEntity::new),
+            new Item.Properties()
+    );
+
+    public static final Holder<Item> BAIT_BOLT = register(
+            "bait_bolt",
+            properties -> new CrossbowBoltItem(properties, RetractingBoltEntity::new, RetractingBoltEntity::new),
+            new Item.Properties()
+    );
+
+    public static final Holder<Item> ABYSSAL_BOLT = register(
+            "abyssal_bolt",
+            properties -> new CrossbowBoltItem(properties, WarpBoltEntity::new, WarpBoltEntity::new),
             new Item.Properties()
     );
 

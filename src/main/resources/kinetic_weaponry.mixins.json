@@ -6,6 +6,7 @@
     "minecraft.attack_use.LivingEntityMixin",
     "minecraft.crossbow_bolt.AbstractArrowMixin",
     "minecraft.crossbow_bolt.ServerPlayerMixin",
+    "minecraft.crossbow_bolt.ThrownEnderpearlInvoker",
     "minecraft.datagen.IntegerPropertyAccessor",
     "minecraft.enchanting.SlotMixin",
     "minecraft.enchanting.SlotMixin$GrindstoneInputSlotMixin",

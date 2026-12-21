@@ -1,4 +1,4 @@
-package net.myriantics.kinetic_weaponry.entity.crossbow_bolt;
+package net.myriantics.kinetic_weaponry.entity.crossbow_bolt.bolts;
 
 import net.minecraft.core.Position;
 import net.minecraft.core.particles.ParticleTypes;
@@ -15,6 +15,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.SimpleExplosionDamageCalculator;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.AbstractCrossbowBoltEntity;
 import net.myriantics.kinetic_weaponry.registry.entity.KWEntityTypes;
 import net.myriantics.kinetic_weaponry.registry.item.KWItems;
 import org.jetbrains.annotations.Nullable;
@@ -57,7 +58,7 @@ public class BreezyBoltEntity extends AbstractCrossbowBoltEntity {
     }
 
     protected void tryApplyUpdraft(Entity entity) {
-        Vec3 updraftMovement = new Vec3(0, (double) (3 * (this.kineticCharge + 1)) /20, 0);
+        Vec3 updraftMovement = new Vec3(0, (double) (3 * (this.getKineticCharge() + 1)) /20, 0);
         entity.addDeltaMovement(updraftMovement);
         entity.hurtMarked = true;
         if (entity instanceof ServerPlayer serverPlayer) {
@@ -68,9 +69,9 @@ public class BreezyBoltEntity extends AbstractCrossbowBoltEntity {
     @Override
     public void runEndpointEffects() {
         Level level = this.level();
-        boolean charged = this.kineticCharge > 0;
+        boolean charged = this.getKineticCharge() > 0;
         if (charged && !this.level().isClientSide()) {
-            float explosionPower = 1.5f * this.kineticCharge;
+            float explosionPower = 1.5f * this.getKineticCharge();
             level.explode(
                     this,
                     null,

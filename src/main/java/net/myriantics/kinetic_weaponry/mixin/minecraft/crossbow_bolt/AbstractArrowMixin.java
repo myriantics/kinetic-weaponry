@@ -1,5 +1,6 @@
 package net.myriantics.kinetic_weaponry.mixin.minecraft.crossbow_bolt;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.entity.EntityType;
@@ -7,7 +8,9 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.AbstractCrossbowBoltEntity;
+import net.myriantics.kinetic_weaponry.entity.crossbow_bolt.bolts.WarpBoltEntity;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -19,6 +22,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class AbstractArrowMixin extends Projectile {
     public AbstractArrowMixin(EntityType<? extends Projectile> entityType, Level level) {
         super(entityType, level);
+    }
+
+    @Inject(
+            method = "onHitEntity",
+            at = @At(value = "INVOKE", target = "Lit/unimi/dsi/fastutil/ints/IntOpenHashSet;add(I)Z")
+    )
+    private void kinetic_weaponry$addEntityToPierceWarpData(EntityHitResult result, CallbackInfo ci) {
+        if ((Object) this instanceof WarpBoltEntity warpBolt) {
+            warpBolt.tagEntityForWarp(result.getEntity());
+        }
     }
 
     @WrapOperation(
@@ -49,5 +62,15 @@ public abstract class AbstractArrowMixin extends Projectile {
             crossbowBolt.runEndpointEffects();
         }
         original.call(instance);
+    }
+
+    @Inject(
+            method = "resetPiercedEntities",
+            at = @At(value = "TAIL")
+    )
+    private void kinetic_weaponry$resetWarpData(CallbackInfo ci) {
+        if ((Object) this instanceof WarpBoltEntity warpBolt) {
+            warpBolt.tryResetWarpData();
+        }
     }
 }
