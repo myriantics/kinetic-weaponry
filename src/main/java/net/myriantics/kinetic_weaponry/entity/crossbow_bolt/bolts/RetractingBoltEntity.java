@@ -39,7 +39,9 @@ public class RetractingBoltEntity extends AbstractCrossbowBoltEntity {
     protected void onHitEntity(EntityHitResult result) {
         super.onHitEntity(result);
         Entity entity = result.getEntity();
-        entity.addDeltaMovement(this.getDeltaMovement().normalize().reverse().scale(1 + (0.1 * Math.clamp(this.getKineticCharge(), 0, 256))));
+        Vec3 reversedVelocity = this.getDeltaMovement().normalize().reverse().scale(1 + (0.2 * Math.clamp(this.getKineticCharge(), 0, 256)));
+        // fling entities upwards if they're on the ground so boost is less pathetic
+        entity.addDeltaMovement(entity.onGround() ? reversedVelocity.add(0, (double) this.getKineticCharge() / 20, 0) : reversedVelocity);
     }
 
     @Override
@@ -63,7 +65,8 @@ public class RetractingBoltEntity extends AbstractCrossbowBoltEntity {
         });
         // yoink all found entities
         for (Entity entity : centredEntities) {
-            entity.addDeltaMovement(this.getEyePosition().subtract(entity.position()).normalize().scale(0.1 * kineticCharge));
+            Vec3 dragToCenter = this.getEyePosition().subtract(entity.position()).normalize().scale(0.3 * kineticCharge);
+            entity.addDeltaMovement(entity.onGround() ? dragToCenter.add(0, (double) this.getKineticCharge() / 20, 0) : dragToCenter);
             entity.hurtMarked = true;
         }
         this.discard();

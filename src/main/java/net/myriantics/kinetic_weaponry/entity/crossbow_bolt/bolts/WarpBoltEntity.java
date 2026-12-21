@@ -96,6 +96,10 @@ public class WarpBoltEntity extends AbstractCrossbowBoltEntity {
             }
         }
 
+        if (owner != null && hasPlayer) {
+            this.trySpawnEndermite(level, 0.05f * successes, owner.position(), owner.getXRot(), owner.getYRot());
+        }
+
         if (owner != null && hasPlayer && this.random.nextFloat() < (0.05F * successes) && level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)) {
             Endermite endermite = EntityType.ENDERMITE.create(level);
             if (endermite != null) {
@@ -110,6 +114,22 @@ public class WarpBoltEntity extends AbstractCrossbowBoltEntity {
         if (successes > 0) {
             this.discard();
         }
+
+        if (!this.isRemoved() && this.trySpawnEndermite(level, 0.025f, this.getEyePosition(), this.getXRot(), this.getYRot())) {
+            this.discard();
+        }
+    }
+
+    protected boolean trySpawnEndermite(ServerLevel level, float chance, Vec3 spawnLocation, float xRot, float yRot) {
+        if (this.random.nextFloat() < chance && level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)) {
+            Endermite endermite = EntityType.ENDERMITE.create(level);
+            if (endermite != null) {
+                endermite.moveTo(spawnLocation.x(), spawnLocation.y(), spawnLocation.z(), yRot, xRot);
+                level.addFreshEntity(endermite);
+                return true;
+            }
+        }
+        return false;
     }
 
     protected boolean tryTeleportEntity(ServerLevel level, Entity entity) {

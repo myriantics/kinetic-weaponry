@@ -20,6 +20,8 @@ public abstract class KWDispenserBehaviors {
         register(KWItems.CREATIVE_KINETIC_RETENTION_HEADGEAR, behavior);
         registerProjectile(KWItems.BLAZING_BOLT, ProjectileDispenseBehavior::new);
         registerProjectile(KWItems.BREEZY_BOLT, ProjectileDispenseBehavior::new);
+        registerProjectile(KWItems.BAIT_BOLT, ProjectileDispenseBehavior::new);
+        registerProjectile(KWItems.ABYSSAL_BOLT, ProjectileDispenseBehavior::new);
     }
 
     private static void registerProjectile(Holder<Item> holder, Function<Item, ProjectileDispenseBehavior> ctor) {
