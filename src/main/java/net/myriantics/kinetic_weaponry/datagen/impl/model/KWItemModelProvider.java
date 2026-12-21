@@ -5,10 +5,13 @@ import net.minecraft.data.models.ItemModelGenerators;
 import net.minecraft.data.models.model.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import net.myriantics.kinetic_weaponry.block.retention_module.backtank.KineticRetentionBacktankBlock;
+import net.myriantics.kinetic_weaponry.block.retention_module.headgear.KineticRetentionHeadgearBlock;
 import net.myriantics.kinetic_weaponry.registry.item.KWItems;
 import net.myriantics.kinetic_weaponry.registry.render.KWItemModelPredicateIds;
 import net.myriantics.kinetic_weaponry.registry.render.KWModelTemplates;
 import net.myriantics.kinetic_weaponry.registry.render.KWTextures;
+import net.myriantics.myrror.datagen.template.model.FancierItemModelBuilder;
 import net.myriantics.myrror.datagen.template.model.MyrrorItemModelSubProvider;
 import net.myriantics.myrror.datagen.template.model.MyrrorModelProvider;
 
@@ -23,9 +26,19 @@ public class KWItemModelProvider extends MyrrorItemModelSubProvider {
     public void generate() {
         generateKineticShortbow();
         generateKineticCrossbow();
-        generateKineticRetentionBacktank();
+        generateKineticRetentionModule(KWItems.KINETIC_RETENTION_BACKTANK.value(), 6);
+        generateKineticRetentionModule(KWItems.KINETIC_RETENTION_HEADGEAR.value(), KineticRetentionHeadgearBlock.MAX_CHARGES);
+        addSimpleItem(KWItems.BLAZING_BOLT.value());
+        addSimpleItem(KWItems.BREEZY_BOLT.value());
+        addSimpleItem(KWItems.BAIT_BOLT.value());
+        addSimpleItem(KWItems.ABYSSAL_BOLT.value());
+        addSimpleItem(KWItems.ZAP_BOLT.value());
         addSimpleItem(KWItems.TRIAL_TWINE.value());
+        addSimpleItem(KWItems.GUIDEBOOK.value());
         addSimpleItem(KWItems.KINETIC_CHARGING_BUS_MINECART.value());
+        addSimpleItem(KWItems.CREATIVE_KINETIC_CHARGING_BUS_MINECART.value());
+        addSimpleItem(KWItems.CREATIVE_KINETIC_RETENTION_HEADGEAR.value());
+        addSimpleItem(KWItems.CREATIVE_KINETIC_RETENTION_BACKTANK.value());
     }
 
     private void generateKineticCrossbow() {
@@ -91,29 +104,28 @@ public class KWItemModelProvider extends MyrrorItemModelSubProvider {
         generators.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
     }
 
-    private void generateKineticRetentionBacktank() {
+    protected void generateKineticRetentionModule(Item item, int maxCharge) {
         TextureSlot layer0 = TextureSlot.LAYER0;
         TextureSlot layer1 = TextureSlot.LAYER1;
         TextureSlot layer2 = TextureSlot.LAYER2;
 
-        ResourceLocation modelLocation = ModelLocationUtils.getModelLocation(KWItems.KINETIC_RETENTION_BACKTANK.value());
+        ResourceLocation modelLocation = ModelLocationUtils.getModelLocation(item);
         add(
                 ModelTemplates.TWO_LAYERED_ITEM,
                 modelLocation,
                 Map.of(
-                        layer0, KWTextures.KINETIC_RETENTION_BACKTANK_ITEM_BASE,
-                        layer1, KWTextures.KINETIC_RETENTION_BACKTANK_ITEM_GAUGE_CHARGE_0
+                        layer0, modelLocation.withSuffix("/base"),
+                        layer1, modelLocation.withSuffix("/gauge/charge_0")
                 ),
-                builder ->
-                        builder.textureOverride(KWItemModelPredicateIds.KINETIC_CHARGE, layer1.getId())
-                                .add(0f/6, KWTextures.KINETIC_RETENTION_BACKTANK_ITEM_GAUGE_CHARGE_0)
-                                .add(0.1f/6, KWTextures.KINETIC_RETENTION_BACKTANK_ITEM_GAUGE_CHARGE_1)
-                                .add(2f/6, KWTextures.KINETIC_RETENTION_BACKTANK_ITEM_GAUGE_CHARGE_2)
-                                .add(3f/6, KWTextures.KINETIC_RETENTION_BACKTANK_ITEM_GAUGE_CHARGE_3)
-                                .add(4f/6, KWTextures.KINETIC_RETENTION_BACKTANK_ITEM_GAUGE_CHARGE_4)
-                                .add(5f/6, KWTextures.KINETIC_RETENTION_BACKTANK_ITEM_GAUGE_CHARGE_5)
-                                .add(6f/6, KWTextures.KINETIC_RETENTION_BACKTANK_ITEM_GAUGE_CHARGE_6)
-                                .endOverride()
+                builder -> {
+                    FancierItemModelBuilder.FancierTextureOverrideBuilder texOverrideBuilder = builder.textureOverride(KWItemModelPredicateIds.KINETIC_CHARGE, layer1.getId());
+                    texOverrideBuilder.add(0f / maxCharge, modelLocation.withSuffix("/gauge/charge_0"));
+                    texOverrideBuilder.add(0.1f / maxCharge, modelLocation.withSuffix("/gauge/charge_1"));
+                    for (int i = 2; i <= maxCharge; i++) {
+                        texOverrideBuilder.add((float) i / maxCharge, modelLocation.withSuffix("/gauce/charge_" + i));
+                    }
+                    return texOverrideBuilder.endOverride();
+                }
         );
     }
 }
