@@ -6,6 +6,7 @@
     "minecraft.attack_use.MinecraftHandleKeybindsMixin",
     "minecraft.kinetic_crossbow.ItemInHandRendererMixin",
     "minecraft.kinetic_crossbow.PlayerRendererMixin",
+    "minecraft.kinetic_retention_module.CustomHeadLayerMixin",
     "minecraft.kinetic_retention_module.HumanoidArmorLayerMixin",
     "minecraft.kinetic_retention_module.SmithingScreenMixin"
   ],
